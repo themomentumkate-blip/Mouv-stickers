@@ -53,6 +53,14 @@
     font-weight: 700;
     margin-bottom: 12px;
   }
+  .switches {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
   .mode-switch {
     display: inline-flex;
     background: rgba(139, 122, 108, 0.16);
@@ -60,7 +68,6 @@
     border-radius: 999px;
     padding: 4px;
     gap: 4px;
-    margin-bottom: 12px;
   }
   .mode-btn {
     appearance: none;
@@ -152,12 +159,18 @@
 <body>
   <header>
     <div class="brand">MOUV. STICKER ARCHIVE</div>
-    <h1>브론징 펄 · 구슬이 스티커 9종</h1>
-    <div class="mode-switch">
-      <button class="mode-btn active" id="btn-dark-bg" onclick="setMode('white')">🌙 어두운 배경용</button>
-      <button class="mode-btn" id="btn-light-bg" onclick="setMode('dark')">☀️ 흰색 배경용</button>
+    <h1 id="page-title">브론징 펄 · 구슬이 스티커 9종</h1>
+    <div class="switches">
+      <div class="mode-switch">
+        <button class="mode-btn active" id="btn-lang-kr" onclick="setLang('kr')">KR</button>
+        <button class="mode-btn" id="btn-lang-en" onclick="setLang('en')">EN</button>
+      </div>
+      <div class="mode-switch">
+        <button class="mode-btn active" id="btn-dark-bg" onclick="setMode('white')">🌙 어두운 배경용</button>
+        <button class="mode-btn" id="btn-light-bg" onclick="setMode('dark')">☀️ 흰색 배경용</button>
+      </div>
     </div>
-    <div class="how">
+    <div class="how" id="how-box">
       <strong>📋 투명 복사</strong> → 인스타 스토리 <strong>Aa → 붙여넣기</strong><br>
       또는 <strong>📥 사진첩 저장</strong> → <strong>'이미지 저장'</strong> 누르면 앨범에 저장돼요 ✨
     </div>
@@ -166,7 +179,7 @@
   <main class="grid" id="sticker-grid"></main>
 
   <script>
-    const STICKERS = [
+    const STICKERS_KR = [
       { label: '01 · 타이틀 (구슬이)', file: 'pearls-01-title.png', dl: '구슬이-01-타이틀.png' },
       { label: '02 · 5가지 컬러톤', file: 'pearls-02-5color-mix.png', dl: '구슬이-02-5컬러톤.png' },
       { label: '03 · 쌀전분', file: 'pearls-03-rice-starch.png', dl: '구슬이-03-쌀전분.png' },
@@ -178,22 +191,64 @@
       { label: '09 · 5가지 구슬 컬러', file: 'pearls-10-5shades.png', dl: '구슬이-09-5가지컬러.png' }
     ];
 
-    let currentMode = 'white'; // 'white' = white text (for dark photos), 'dark' = dark text (for white/light photos)
+    const STICKERS_EN = [
+      { label: '01 · Title (Bronzing Pearls)', file: 'pearls-01-title.png', dl: 'pearls-en-01-title.png' },
+      { label: '02 · 5-Color Blend', file: 'pearls-02-5color-mix.png', dl: 'pearls-en-02-5color-blend.png' },
+      { label: '03 · Rice Starch', file: 'pearls-03-rice-starch.png', dl: 'pearls-en-03-rice-starch.png' },
+      { label: '04 · Silk Powder', file: 'pearls-04-silk-powder.png', dl: 'pearls-en-04-silk-powder.png' },
+      { label: '05 · 4-Point Checklist', file: 'pearls-05-checklist.png', dl: 'pearls-en-05-checklist.png' },
+      { label: '06 · 3 Key Ingredients', file: 'pearls-06-ingredients.png', dl: 'pearls-en-06-ingredients.png' },
+      { label: '07 · How to Use TIP', file: 'pearls-07-tip.png', dl: 'pearls-en-07-tip.png' },
+      { label: '08 · MADE IN ITALY', file: 'pearls-09-made-in-italy.png', dl: 'pearls-en-08-made-in-italy.png' },
+      { label: '09 · 5 Pearl Shades', file: 'pearls-10-5shades.png', dl: 'pearls-en-09-5shades.png' }
+    ];
+
+    let currentMode = 'white'; // 'white' = white text (for dark photos), 'dark' = dark text (for light photos)
+    let currentLang = 'kr';
+
+    function updateHeaderText() {
+      const isEn = currentLang === 'en';
+      document.getElementById('page-title').textContent = isEn
+        ? 'Bronzing Pearls · 9 Stickers'
+        : '브론징 펄 · 구슬이 스티커 9종';
+      document.getElementById('btn-dark-bg').textContent = isEn ? '🌙 For Dark BG' : '🌙 어두운 배경용';
+      document.getElementById('btn-light-bg').textContent = isEn ? '☀️ For Light BG' : '☀️ 흰색 배경용';
+      document.getElementById('how-box').innerHTML = isEn
+        ? '<strong>📋 Copy Transparent</strong> → IG Story <strong>Aa → Paste</strong><br>Or <strong>📥 Save to Photos</strong> → tap <strong>Save Image</strong> ✨'
+        : "<strong>📋 투명 복사</strong> → 인스타 스토리 <strong>Aa → 붙여넣기</strong><br>또는 <strong>📥 사진첩 저장</strong> → <strong>'이미지 저장'</strong> 누르면 앨범에 저장돼요 ✨";
+    }
 
     function renderGrid() {
       const grid = document.getElementById('sticker-grid');
-      const prefix = currentMode === 'dark' ? 'assets/dark/' : 'assets/';
-      const dlPrefix = currentMode === 'dark' ? '다크글씨-' : '';
-      grid.innerHTML = STICKERS.map((s, idx) => `
+      const isEn = currentLang === 'en';
+      const list = isEn ? STICKERS_EN : STICKERS_KR;
+      let prefix = 'assets/';
+      if (isEn) {
+        prefix = currentMode === 'dark' ? 'assets/en-dark/' : 'assets/en/';
+      } else {
+        prefix = currentMode === 'dark' ? 'assets/dark/' : 'assets/';
+      }
+      const dlPrefix = currentMode === 'dark' ? (isEn ? 'dark-' : '다크글씨-') : '';
+      const copyLabel = isEn ? '📋 Copy Transparent' : '📋 투명 복사';
+      const saveLabel = isEn ? '📥 Save to Photos' : '📥 사진첩 저장';
+      grid.innerHTML = list.map((s) => `
         <div class="card">
           <div class="label">${s.label}</div>
           <img src="${prefix}${s.file}" alt="${s.label}">
           <div class="actions">
-            <button class="copy-btn" onclick="copyPng(this, '${prefix}${s.file}')">📋 투명 복사</button>
-            <button class="dl-btn" onclick="saveToPhotos('${prefix}${s.file}', '${dlPrefix}${s.dl}')">📥 사진첩 저장</button>
+            <button class="copy-btn" onclick="copyPng(this, '${prefix}${s.file}')">${copyLabel}</button>
+            <button class="dl-btn" onclick="saveToPhotos('${prefix}${s.file}', '${dlPrefix}${s.dl}')">${saveLabel}</button>
           </div>
         </div>
       `).join('');
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('btn-lang-kr').classList.toggle('active', lang === 'kr');
+      document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+      updateHeaderText();
+      renderGrid();
     }
 
     function setMode(mode) {
@@ -206,19 +261,20 @@
 
     async function copyPng(btn, url) {
       const orig = btn.textContent;
+      const isEn = currentLang === 'en';
       try {
         const item = new ClipboardItem({
           'image/png': fetch(url).then(r => r.blob())
         });
         await navigator.clipboard.write([item]);
-        btn.textContent = '✓ 복사 완료! 스토리에 붙여넣기';
+        btn.textContent = isEn ? '✓ Copied! Paste in Story' : '✓ 복사 완료! 스토리에 붙여넣기';
         btn.classList.add('copied');
         setTimeout(() => {
           btn.textContent = orig;
           btn.classList.remove('copied');
         }, 2200);
       } catch (e) {
-        btn.textContent = '📥 사진첩 저장을 눌러주세요';
+        btn.textContent = isEn ? '📥 Tap Save to Photos' : '📥 사진첩 저장을 눌러주세요';
         setTimeout(() => { btn.textContent = orig; }, 2200);
       }
     }
