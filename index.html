@@ -198,9 +198,8 @@
       { label: '04 · Silk Powder', file: 'pearls-04-silk-powder.png', dl: 'pearls-en-04-silk-powder.png' },
       { label: '05 · 4-Point Checklist', file: 'pearls-05-checklist.png', dl: 'pearls-en-05-checklist.png' },
       { label: '06 · 3 Key Ingredients', file: 'pearls-06-ingredients.png', dl: 'pearls-en-06-ingredients.png' },
-      { label: '07 · How to Use TIP', file: 'pearls-07-tip.png', dl: 'pearls-en-07-tip.png' },
-      { label: '08 · MADE IN ITALY', file: 'pearls-09-made-in-italy.png', dl: 'pearls-en-08-made-in-italy.png' },
-      { label: '09 · 5 Pearl Shades', file: 'pearls-10-5shades.png', dl: 'pearls-en-09-5shades.png' }
+      { label: '07 · MADE IN ITALY', file: 'pearls-09-made-in-italy.png', dl: 'pearls-en-07-made-in-italy.png' },
+      { label: '08 · 5 Pearl Shades', file: 'pearls-10-5shades.png', dl: 'pearls-en-08-5shades.png' }
     ];
 
     let currentMode = 'white'; // 'white' = white text (for dark photos), 'dark' = dark text (for light photos)
@@ -209,7 +208,7 @@
     function updateHeaderText() {
       const isEn = currentLang === 'en';
       document.getElementById('page-title').textContent = isEn
-        ? 'Bronzing Pearls · 9 Stickers'
+        ? 'Bronzing Pearls · 8 Stickers'
         : '브론징 펄 · 구슬이 스티커 9종';
       document.getElementById('btn-dark-bg').textContent = isEn ? '🌙 For Dark BG' : '🌙 어두운 배경용';
       document.getElementById('btn-light-bg').textContent = isEn ? '☀️ For Light BG' : '☀️ 흰색 배경용';
