@@ -8,22 +8,38 @@
   :root {
     --bg: #26201e;
     --card: #322a27;
+    --border: rgba(255,255,255,0.06);
     --pink: #dcbcae;
     --cream: #f5efe9;
     --muted: #b8a89c;
+    --btn-ink: #26201e;
+    --dl-text: #dcbcae;
+    --dl-border: rgba(220, 188, 174, 0.4);
+  }
+  body.light-mode {
+    --bg: #f6f2ee;
+    --card: #ffffff;
+    --border: rgba(139, 122, 108, 0.16);
+    --pink: #8b7a6c;
+    --cream: #2e2622;
+    --muted: #7a6b61;
+    --btn-ink: #ffffff;
+    --dl-text: #6e5f54;
+    --dl-border: rgba(139, 122, 108, 0.38);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: var(--bg);
     color: var(--cream);
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
-    padding: 28px 18px 60px;
+    padding: 26px 18px 60px;
     max-width: 540px;
     margin: 0 auto;
+    transition: background 0.25s ease, color 0.25s ease;
   }
   header {
     text-align: center;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
   .brand {
     font-size: 13px;
@@ -35,18 +51,42 @@
   h1 {
     font-size: 22px;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: rgba(139, 122, 108, 0.16);
+    border: 1px solid rgba(220, 188, 174, 0.3);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .mode-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .mode-btn.active {
+    background: var(--pink);
+    color: var(--btn-ink);
   }
   .how {
-    display: inline-block;
+    display: block;
     background: rgba(220, 188, 174, 0.14);
     border: 1px solid rgba(220, 188, 174, 0.35);
     color: var(--cream);
-    font-size: 13px;
+    font-size: 12.5px;
     line-height: 1.5;
     padding: 10px 14px;
     border-radius: 14px;
-    margin-top: 6px;
   }
   .how strong { color: var(--pink); }
   .grid {
@@ -56,10 +96,11 @@
   }
   .card {
     background: var(--card);
-    border: 1px solid rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
     border-radius: 18px;
     padding: 18px 16px 16px;
     text-align: center;
+    transition: background 0.25s ease, border-color 0.25s ease;
   }
   .label {
     font-size: 12px;
@@ -84,7 +125,7 @@
   .copy-btn {
     appearance: none;
     background: var(--pink);
-    color: #26201e;
+    color: var(--btn-ink);
     border: none;
     font-size: 13px;
     font-weight: 600;
@@ -100,8 +141,8 @@
     appearance: none;
     background: transparent;
     font-size: 12px;
-    color: var(--pink);
-    border: 1px solid rgba(220, 188, 174, 0.4);
+    color: var(--dl-text);
+    border: 1px solid var(--dl-border);
     padding: 7px 14px;
     border-radius: 999px;
     cursor: pointer;
@@ -112,88 +153,57 @@
   <header>
     <div class="brand">MOUV. STICKER ARCHIVE</div>
     <h1>브론징 펄 · 구슬이 스티커 9종</h1>
+    <div class="mode-switch">
+      <button class="mode-btn active" id="btn-dark-bg" onclick="setMode('white')">🌙 어두운 배경용</button>
+      <button class="mode-btn" id="btn-light-bg" onclick="setMode('dark')">☀️ 흰색 배경용</button>
+    </div>
     <div class="how">
       <strong>📋 투명 복사</strong> → 인스타 스토리 <strong>Aa → 붙여넣기</strong><br>
       또는 <strong>📥 사진첩 저장</strong> → <strong>'이미지 저장'</strong> 누르면 앨범에 저장돼요 ✨
     </div>
   </header>
 
-  <main class="grid">
-    <div class="card">
-      <div class="label">01 · 타이틀 (구슬이)</div>
-      <img src="assets/pearls-01-title.png" alt="구슬이 타이틀">
-      <div class="actions">
-        <button class="copy-btn" onclick="copyPng(this, 'assets/pearls-01-title.png')">📋 투명 복사</button>
-        <button class="dl-btn" onclick="saveToPhotos('assets/pearls-01-title.png', '구슬이-01-타이틀.png')">📥 사진첩 저장</button>
-      </div>
-    </div>
-    <div class="card">
-      <div class="label">02 · 5가지 컬러톤</div>
-      <img src="assets/pearls-02-5color-mix.png" alt="5가지 컬러톤">
-      <div class="actions">
-        <button class="copy-btn" onclick="copyPng(this, 'assets/pearls-02-5color-mix.png')">📋 투명 복사</button>
-        <button class="dl-btn" onclick="saveToPhotos('assets/pearls-02-5color-mix.png', '구슬이-02-5컬러톤.png')">📥 사진첩 저장</button>
-      </div>
-    </div>
-    <div class="card">
-      <div class="label">03 · 쌀전분</div>
-      <img src="assets/pearls-03-rice-starch.png" alt="쌀전분">
-      <div class="actions">
-        <button class="copy-btn" onclick="copyPng(this, 'assets/pearls-03-rice-starch.png')">📋 투명 복사</button>
-        <button class="dl-btn" onclick="saveToPhotos('assets/pearls-03-rice-starch.png', '구슬이-03-쌀전분.png')">📥 사진첩 저장</button>
-      </div>
-    </div>
-    <div class="card">
-      <div class="label">04 · 실크 파우더</div>
-      <img src="assets/pearls-04-silk-powder.png" alt="실크 파우더">
-      <div class="actions">
-        <button class="copy-btn" onclick="copyPng(this, 'assets/pearls-04-silk-powder.png')">📋 투명 복사</button>
-        <button class="dl-btn" onclick="saveToPhotos('assets/pearls-04-silk-powder.png', '구슬이-04-실크파우더.png')">📥 사진첩 저장</button>
-      </div>
-    </div>
-    <div class="card">
-      <div class="label">05 · 체크리스트 4종</div>
-      <img src="assets/pearls-05-checklist.png" alt="체크리스트">
-      <div class="actions">
-        <button class="copy-btn" onclick="copyPng(this, 'assets/pearls-05-checklist.png')">📋 투명 복사</button>
-        <button class="dl-btn" onclick="saveToPhotos('assets/pearls-05-checklist.png', '구슬이-05-체크리스트.png')">📥 사진첩 저장</button>
-      </div>
-    </div>
-    <div class="card">
-      <div class="label">06 · 자연 유래 핵심 성분 3</div>
-      <img src="assets/pearls-06-ingredients.png" alt="핵심 성분 3">
-      <div class="actions">
-        <button class="copy-btn" onclick="copyPng(this, 'assets/pearls-06-ingredients.png')">📋 투명 복사</button>
-        <button class="dl-btn" onclick="saveToPhotos('assets/pearls-06-ingredients.png', '구슬이-06-핵심성분.png')">📥 사진첩 저장</button>
-      </div>
-    </div>
-    <div class="card">
-      <div class="label">07 · 사용 TIP</div>
-      <img src="assets/pearls-07-tip.png" alt="사용 TIP">
-      <div class="actions">
-        <button class="copy-btn" onclick="copyPng(this, 'assets/pearls-07-tip.png')">📋 투명 복사</button>
-        <button class="dl-btn" onclick="saveToPhotos('assets/pearls-07-tip.png', '구슬이-07-팁.png')">📥 사진첩 저장</button>
-      </div>
-    </div>
-    <div class="card">
-      <div class="label">08 · MADE IN ITALY</div>
-      <img src="assets/pearls-09-made-in-italy.png" alt="MADE IN ITALY">
-      <div class="actions">
-        <button class="copy-btn" onclick="copyPng(this, 'assets/pearls-09-made-in-italy.png')">📋 투명 복사</button>
-        <button class="dl-btn" onclick="saveToPhotos('assets/pearls-09-made-in-italy.png', '구슬이-08-메이드인이태리.png')">📥 사진첩 저장</button>
-      </div>
-    </div>
-    <div class="card">
-      <div class="label">09 · 5가지 구슬 컬러</div>
-      <img src="assets/pearls-10-5shades.png" alt="5가지 구슬 컬러">
-      <div class="actions">
-        <button class="copy-btn" onclick="copyPng(this, 'assets/pearls-10-5shades.png')">📋 투명 복사</button>
-        <button class="dl-btn" onclick="saveToPhotos('assets/pearls-10-5shades.png', '구슬이-09-5가지컬러.png')">📥 사진첩 저장</button>
-      </div>
-    </div>
-  </main>
+  <main class="grid" id="sticker-grid"></main>
 
   <script>
+    const STICKERS = [
+      { label: '01 · 타이틀 (구슬이)', file: 'pearls-01-title.png', dl: '구슬이-01-타이틀.png' },
+      { label: '02 · 5가지 컬러톤', file: 'pearls-02-5color-mix.png', dl: '구슬이-02-5컬러톤.png' },
+      { label: '03 · 쌀전분', file: 'pearls-03-rice-starch.png', dl: '구슬이-03-쌀전분.png' },
+      { label: '04 · 실크 파우더', file: 'pearls-04-silk-powder.png', dl: '구슬이-04-실크파우더.png' },
+      { label: '05 · 체크리스트 4종', file: 'pearls-05-checklist.png', dl: '구슬이-05-체크리스트.png' },
+      { label: '06 · 자연 유래 핵심 성분 3', file: 'pearls-06-ingredients.png', dl: '구슬이-06-핵심성분.png' },
+      { label: '07 · 사용 TIP', file: 'pearls-07-tip.png', dl: '구슬이-07-팁.png' },
+      { label: '08 · MADE IN ITALY', file: 'pearls-09-made-in-italy.png', dl: '구슬이-08-메이드인이태리.png' },
+      { label: '09 · 5가지 구슬 컬러', file: 'pearls-10-5shades.png', dl: '구슬이-09-5가지컬러.png' }
+    ];
+
+    let currentMode = 'white'; // 'white' = white text (for dark photos), 'dark' = dark text (for white/light photos)
+
+    function renderGrid() {
+      const grid = document.getElementById('sticker-grid');
+      const prefix = currentMode === 'dark' ? 'assets/dark/' : 'assets/';
+      const dlPrefix = currentMode === 'dark' ? '다크글씨-' : '';
+      grid.innerHTML = STICKERS.map((s, idx) => `
+        <div class="card">
+          <div class="label">${s.label}</div>
+          <img src="${prefix}${s.file}" alt="${s.label}">
+          <div class="actions">
+            <button class="copy-btn" onclick="copyPng(this, '${prefix}${s.file}')">📋 투명 복사</button>
+            <button class="dl-btn" onclick="saveToPhotos('${prefix}${s.file}', '${dlPrefix}${s.dl}')">📥 사진첩 저장</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.body.classList.toggle('light-mode', mode === 'dark');
+      document.getElementById('btn-dark-bg').classList.toggle('active', mode === 'white');
+      document.getElementById('btn-light-bg').classList.toggle('active', mode === 'dark');
+      renderGrid();
+    }
+
     async function copyPng(btn, url) {
       const orig = btn.textContent;
       try {
@@ -231,6 +241,8 @@
       a.click();
       a.remove();
     }
+
+    renderGrid();
   </script>
 </body>
 </html>
