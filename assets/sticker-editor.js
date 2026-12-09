@@ -89,12 +89,40 @@
     }
     return v;
   }
-  /* CSS letter-spacing sits after every character, the last one included */
+  function hasLS(p) { return Math.abs(p.ls || 0) > 0.0005; }
+
+  /* CSS letter-spacing sits after every character, the last one included;
+     without tracking the whole string is measured so kerning stays intact */
   function textWidth(text, p, size) {
     size = size === undefined ? p.size : size;
-    var font = fontOf(p, size), ls = (p.ls || 0) * size, w = 0;
-    for (var i = 0; i < text.length; i++) w += adv(text.charAt(i), font) + ls;
+    var font = fontOf(p, size), ls = (p.ls || 0) * size, w = 0, i;
+    if (!hasLS(p)) {
+      scratch.font = font;
+      return scratch.measureText(text).width;
+    }
+    for (i = 0; i < text.length; i++) w += adv(text.charAt(i), font) + ls;
     return w;
+  }
+
+  /* line-height:normal is a font metric; take it from the browser once */
+  var normalLH = {};
+  function normalLineHeight(p, size) {
+    var font = fontOf(p, size);
+    if (normalLH[font] !== undefined) return normalLH[font];
+    var h = size * 1.2;
+    try {
+      var d = document.createElement('div');
+      d.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;' +
+        'white-space:nowrap;padding:0;border:0;line-height:normal;font:' +
+        font.replace(/"/g, '"');
+      d.textContent = 'Hg한';
+      document.body.appendChild(d);
+      var v = d.getBoundingClientRect().height;
+      d.remove();
+      if (v > 0) h = v;
+    } catch (e) {}
+    normalLH[font] = h;
+    return h;
   }
   function lineBox(p, size) {
     size = size === undefined ? p.size : size;
@@ -102,7 +130,7 @@
     var m = scratch.measureText('Hg한');
     var a = m.fontBoundingBoxAscent, d = m.fontBoundingBoxDescent;
     if (!isFinite(a) || !isFinite(d) || a + d === 0) { a = size * 0.88; d = size * 0.22; }
-    var h = p.lh === 'normal' ? (a + d) : size * p.lh;
+    var h = p.lh === 'normal' ? normalLineHeight(p, size) : size * p.lh;
     return { h: h, base: (h - (a + d)) / 2 + a };
   }
   function fit(text, p, avail) {
@@ -377,11 +405,15 @@
         ctx.font = font;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
-        var cx = x0;
-        for (var k = 0; k < o.text.length; k++) {
-          ch = o.text.charAt(k);
-          ctx.fillText(ch, cx, o.y);
-          cx += adv(ch, font) + ls;
+        if (!hasLS(p)) {
+          ctx.fillText(o.text, x0, o.y);
+        } else {
+          var cx = x0;
+          for (var k = 0; k < o.text.length; k++) {
+            ch = o.text.charAt(k);
+            ctx.fillText(ch, cx, o.y);
+            cx += adv(ch, font) + ls;
+          }
         }
       }
     }
