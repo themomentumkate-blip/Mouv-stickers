@@ -91,6 +91,8 @@
     margin-bottom: 6px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 94%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 94%, transparent 100%);
   }
   .products::-webkit-scrollbar { display: none; }
   .pill {
@@ -399,9 +401,16 @@
     }
 
     // deep link: #lumispa
-    const hashKey = (location.hash || '').replace('#', '');
-    const hashIdx = PRODUCTS.findIndex(p => p.key === hashKey);
-    if (hashIdx >= 0) currentProduct = hashIdx;
+    function applyHash() {
+      const key = (location.hash || '').replace('#', '');
+      const idx = PRODUCTS.findIndex(p => p.key === key);
+      if (idx >= 0 && idx !== currentProduct) {
+        currentProduct = idx;
+        renderAll();
+      }
+    }
+    window.addEventListener('hashchange', applyHash);
+    applyHash();
 
     renderAll();
   </script>
