@@ -1,7 +1,8 @@
 /* MOUV. sticker text editor
    ─ draws the site's product stickers on <canvas> with the same type as the
-     static PNGs (Freesentation 500/700 + Lora italic · Glacial Indifference +
-     Libre Caslon Text) so Kate can retype the copy and get a transparent PNG.
+     static PNGs (KR: Glacial Indifference for Latin/digits falling through to
+     Freesentation 500/700 for Hangul · EN: Glacial Indifference + Libre Caslon
+     Text) so Kate can retype the copy and get a transparent PNG.
    ─ preview and export are the same drawing code: what she sees is the file. */
 (function () {
   'use strict';
@@ -23,26 +24,28 @@
     kr: {
       W: 900, pad: 48,
       big: { W: 1080, H: 1080, padT: 88, padB: 88, padL: 152, padR: 60, rowPL: 148, rowMB: 18,
-             tt: { size: 64, lh: 1.14, ls: 0.005, w: 700, fam: 'F' },
-             dd: { size: 35, lh: 1.12, ls: 0, w: 500, fam: 'F', op: 0.62, mt: 3 },
+             tt: { size: 64, lh: 1.14, ls: 0.005, w: 700, fam: 'G', fam2: 'F' },
+             dd: { size: 35, lh: 1.12, ls: 0, w: 500, fam: 'G', fam2: 'F', op: 0.62, mt: 3 },
              availT: 720, availD: 720 },
-      k: 'italic',
-      t01: { t1: { size: 112, lh: 1.05, ls: 0.005, w: 700, fam: 'F' },
-             t2: { size: 30, lh: 1.15, ls: 0.2, w: 400, fam: 'L', italic: 1, op: 0.6, mt: 12, lower: 1 } },
-      t02: { lines: { size: 62, lh: 1.24, ls: 0.005, w: 500, fam: 'F' } },
-      t03: { head: { size: 26, lh: 1.15, ls: 0.14, w: 500, fam: 'F', op: 0.82 },
+      /* Korean text: Glacial Indifference owns every Latin letter and numeral,
+         Hangul falls through to Freesentation on the same baseline */
+      k: '',
+      t01: { t1: { size: 112, lh: 1.05, ls: 0.005, w: 700, fam: 'G', fam2: 'F' },
+             t2: { size: 30, lh: 1.15, ls: 0.2, w: 400, fam: 'G', fam2: 'F', op: 0.6, mt: 12, lower: 1 } },
+      t02: { lines: { size: 62, lh: 1.24, ls: 0.005, w: 500, fam: 'G', fam2: 'F' } },
+      t03: { head: { size: 26, lh: 1.15, ls: 0.14, w: 500, fam: 'G', fam2: 'F', op: 0.82 },
              headPB: 8, headMB: 14,
              itemGap: 22, itemMB: 18,
-             num: { size: 26, lh: 1, w: 400, fam: 'L', italic: 1, op: 0.4, minw: 38 },
-             n: { size: 40, lh: 1, ls: 0.005, w: 700, fam: 'F' },
-             d: { size: 27, lh: 1.18, ls: 0, w: 500, fam: 'F', op: 0.62, mt: 4 } },
+             num: { size: 26, lh: 1, w: 400, fam: 'G', fam2: 'F', op: 0.4, minw: 38 },
+             n: { size: 40, lh: 1, ls: 0.005, w: 700, fam: 'G', fam2: 'F' },
+             d: { size: 27, lh: 1.18, ls: 0, w: 500, fam: 'G', fam2: 'F', op: 0.62, mt: 4 } },
       t04: { gap: 26, mb: 13, box: 30, boxOp: 0.55,
-             t: { size: 48, lh: 1.22, ls: 0.005, w: 500, fam: 'F' } },
-      t05: { head: { size: 24, lh: 'normal', ls: 0.16, w: 500, fam: 'F', op: 0.78 }, headPB: 8, headMB: 16,
-             lines: { size: 52, lh: 1.28, ls: 0.005, w: 500, fam: 'F' } },
-      t06: { tag: { size: 60, lh: 1.22, ls: 0.005, w: 700, fam: 'F' },
+             t: { size: 48, lh: 1.22, ls: 0.005, w: 500, fam: 'G', fam2: 'F' } },
+      t05: { head: { size: 24, lh: 'normal', ls: 0.16, w: 500, fam: 'G', fam2: 'F', op: 0.78 }, headPB: 8, headMB: 16,
+             lines: { size: 52, lh: 1.28, ls: 0.005, w: 500, fam: 'G', fam2: 'F' } },
+      t06: { tag: { size: 60, lh: 1.22, ls: 0.005, w: 700, fam: 'G', fam2: 'F' },
              ruleW: 56, ruleMT: 18,
-             sub: { size: 25, lh: 1.2, ls: 0.2, w: 400, fam: 'L', italic: 1, op: 0.58, mt: 12 } }
+             sub: { size: 25, lh: 1.2, ls: 0.2, w: 400, fam: 'G', fam2: 'F', op: 0.58, mt: 12 } }
     },
     en: {
       W: 900, pad: 48,
@@ -77,7 +80,9 @@
   var charW = {};
 
   function fontOf(p, size) {
-    return (p.italic ? 'italic ' : '') + p.w + ' ' + size + 'px "' + FAM[p.fam] + '", sans-serif';
+    var fams = '"' + FAM[p.fam] + '"';
+    if (p.fam2) fams += ', "' + FAM[p.fam2] + '"';
+    return (p.italic ? 'italic ' : '') + p.w + ' ' + size + 'px ' + fams + ', sans-serif';
   }
   function adv(ch, font) {
     var k = font + '|' + ch;
@@ -725,7 +730,6 @@
   function loadFonts() {
     var wants = [
       '500 100px "Freesentation"', '700 100px "Freesentation"',
-      'italic 400 100px "Lora"',
       '400 100px "Glacial Indifference"', '700 100px "Glacial Indifference"',
       '400 100px "Libre Caslon Text"', 'italic 400 100px "Libre Caslon Text"'
     ];
