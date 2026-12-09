@@ -57,14 +57,14 @@
              tagNeujoh: { size: 68, lh: 1.08, ls: 0, w: 400, fam: 'N' },
              subSip: { size: 23, lh: 1.2, ls: 0.24, w: 400, fam: 'G', fam2: 'F', op: 0.62, mt: 8 } },
       /* lumispa 08 · 하루 두 번 — header + stacked AM / PM blocks, 1080 square */
-      t08: { W: 1080, H: 1080, padX: 96, padY: 92,
-             head: { size: 56, lh: 1.18, ls: 0.005, w: 700, fam: 'G', fam2: 'F' }, headMB: 62,
+      t08: { W: 1080, H: 1080, padX: 88, padY: 84,
+             head: { size: 58, lh: 1.18, ls: 0.005, w: 700, fam: 'G', fam2: 'F' }, headMB: 66,
              am: { size: 23, lh: 1, ls: 0.1, w: 400, fam: 'G', op: 0.5 },
              lb: { size: 23, lh: 1, ls: 0.12, w: 500, fam: 'F', op: 0.72 },
-             ebGap: 13, ebMB: 20,
-             lead: { size: 50, lh: 1.18, ls: 0.005, w: 700, fam: 'G', fam2: 'F' }, leadGap: 2,
-             body: { size: 38, lh: 1.3, ls: 0.005, w: 500, fam: 'G', fam2: 'F', op: 0.64 },
-             bodyMT: 16, bodyGap: 2, blockGap: 64 }
+             ebGap: 13, ebMB: 22,
+             lead: { size: 52, lh: 1.18, ls: 0.005, w: 700, fam: 'G', fam2: 'F' }, leadGap: 2,
+             body: { size: 40, lh: 1.3, ls: 0.005, w: 500, fam: 'G', fam2: 'F', op: 0.64 },
+             bodyMT: 17, bodyGap: 2, blockGap: 70 }
     },
     en: {
       W: 900, pad: 48,
@@ -90,14 +90,14 @@
              ruleW: 56, ruleMT: 28,
              sub: { size: 20, lh: 1.3, ls: 0.3, w: 400, fam: 'G', op: 0.58, mt: 20, upper: 1 } },
       /* lumispa 08 · why twice a day — Glacial headline, Caslon italic eyebrow */
-      t08: { W: 1080, H: 1080, padX: 96, padY: 92,
-             head: { size: 54, lh: 1.18, ls: -0.012, w: 700, fam: 'G' }, headMB: 66,
+      t08: { W: 1080, H: 1080, padX: 88, padY: 84,
+             head: { size: 56, lh: 1.18, ls: -0.012, w: 700, fam: 'G' }, headMB: 68,
              am: { size: 22, lh: 1, ls: 0.12, w: 400, fam: 'G', op: 0.5 },
              lb: { size: 32, lh: 1, ls: 0.01, w: 400, fam: 'C', italic: 1, op: 0.78, lower: 1 },
              ebGap: 16, ebMB: 22,
-             lead: { size: 48, lh: 1.2, ls: -0.008, w: 700, fam: 'G' }, leadGap: 2,
-             body: { size: 36, lh: 1.32, ls: 0.004, w: 400, fam: 'G', op: 0.6 },
-             bodyMT: 16, bodyGap: 2, blockGap: 64 }
+             lead: { size: 50, lh: 1.2, ls: -0.008, w: 700, fam: 'G' }, leadGap: 2,
+             body: { size: 38, lh: 1.32, ls: 0.004, w: 400, fam: 'G', op: 0.6 },
+             bodyMT: 17, bodyGap: 2, blockGap: 70 }
     }
   };
 
