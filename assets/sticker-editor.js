@@ -15,7 +15,8 @@
     L: 'Lora',
     G: 'Glacial Indifference',
     C: 'Libre Caslon Text',
-    P: 'Playfair Display'
+    P: 'Playfair Display',
+    N: 'Neujoh'
   };
 
   /* cards whose big line is an editorial serif italic instead of the usual
@@ -51,7 +52,10 @@
              lines: { size: 52, lh: 1.28, ls: 0.005, w: 500, fam: 'G', fam2: 'F' } },
       t06: { tag: { size: 60, lh: 1.22, ls: 0.005, w: 700, fam: 'G', fam2: 'F' },
              ruleW: 56, ruleMT: 18,
-             sub: { size: 25, lh: 1.2, ls: 0.2, w: 400, fam: 'G', fam2: 'F', op: 0.58, mt: 12 } }
+             sub: { size: 25, lh: 1.2, ls: 0.2, w: 400, fam: 'G', fam2: 'F', op: 0.58, mt: 12 },
+             /* collagen 06 · "글로우 한잔" — soft rounded Hangul, no divider line */
+             tagNeujoh: { size: 68, lh: 1.08, ls: 0, w: 400, fam: 'N' },
+             subSip: { size: 23, lh: 1.2, ls: 0.24, w: 400, fam: 'G', fam2: 'F', op: 0.62, mt: 8 } }
     },
     en: {
       W: 900, pad: 48,
@@ -329,17 +333,27 @@
 
     } else if (kind === '06') {
       var p6 = S.t06;
+      /* collagen 06 KR: the tagline is set in Neujoh Regular and the divider
+         line is dropped (matches the static PNG) */
+      var nj6 = (lang === 'kr' && key === 'collagen');
+      var tagP6 = nj6 ? p6.tagNeujoh : p6.tag;
+      var subP6 = nj6 ? p6.subSip : p6.sub;
       W = S.W; innerW = W - pad * 2;
-      var st6 = fit(transform(data.tag || '', p6.tag), p6.tag, innerW);
-      var tb = measureBlock(data.tag || '', p6.tag, st6, innerW);
-      var ss6 = fit(transform(data.sub || '', p6.sub), p6.sub, innerW);
-      var sb = measureBlock(data.sub || '', p6.sub, ss6, innerW);
+      var st6 = fit(transform(data.tag || '', tagP6), tagP6, innerW);
+      var tb = measureBlock(data.tag || '', tagP6, st6, innerW);
+      var ss6 = fit(transform(data.sub || '', subP6), subP6, innerW);
+      var sb = measureBlock(data.sub || '', subP6, ss6, innerW);
       y = pad;
-      blockOps(ops, tb, p6.tag, W / 2, y, 'center', ink);
-      y += tb.h + p6.ruleMT;
-      ops.push({ type: 'rect', x: W / 2 - p6.ruleW / 2, y: y, w: p6.ruleW, h: 1, fill: rule });
-      y += 1 + p6.sub.mt;
-      blockOps(ops, sb, p6.sub, W / 2, y, 'center', ink);
+      blockOps(ops, tb, tagP6, W / 2, y, 'center', ink);
+      y += tb.h;
+      if (nj6) {
+        y += subP6.mt;
+      } else {
+        y += p6.ruleMT;
+        ops.push({ type: 'rect', x: W / 2 - p6.ruleW / 2, y: y, w: p6.ruleW, h: 1, fill: rule });
+        y += 1 + subP6.mt;
+      }
+      blockOps(ops, sb, subP6, W / 2, y, 'center', ink);
       y += sb.h;
       H = y + pad;
 
@@ -745,7 +759,8 @@
       '500 100px "Freesentation"', '700 100px "Freesentation"',
       '400 100px "Glacial Indifference"', '700 100px "Glacial Indifference"',
       '400 100px "Libre Caslon Text"', 'italic 400 100px "Libre Caslon Text"',
-      'italic 700 100px "Playfair Display"'
+      'italic 700 100px "Playfair Display"',
+      '400 100px "Neujoh"'
     ];
     var jobs = wants.map(function (f) {
       try { return document.fonts.load(f); } catch (e) { return Promise.resolve(); }

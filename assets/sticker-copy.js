@@ -380,7 +380,7 @@ window.STICKER_COPY = [
     ]
    },
    "06": {
-    "tag": "마시는 스킨케어",
+    "tag": "글로우 한잔",
     "sub": "SIP & GLOW"
    },
    "07": {
