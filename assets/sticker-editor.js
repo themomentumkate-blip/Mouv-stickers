@@ -14,8 +14,13 @@
     F: 'Freesentation',
     L: 'Lora',
     G: 'Glacial Indifference',
-    C: 'Libre Caslon Text'
+    C: 'Libre Caslon Text',
+    P: 'Playfair Display'
   };
+
+  /* cards whose big line is an editorial serif italic instead of the usual
+     face (KR collagen 01 · "Sip & Glow") */
+  var SERIF_TITLE = { kr: { collagen: 1 } };
 
   /* ───────────────────────────── type specs ───────────────────────────── */
   /* every number here is taken from the generators that produced the live PNGs
@@ -31,6 +36,7 @@
          Hangul falls through to Freesentation on the same baseline */
       k: '',
       t01: { t1: { size: 112, lh: 1.05, ls: 0.005, w: 700, fam: 'G', fam2: 'F' },
+             t1serif: { size: 112, lh: 1.05, ls: -0.01, w: 700, fam: 'P', italic: 1 },
              t2: { size: 30, lh: 1.15, ls: 0.2, w: 400, fam: 'G', fam2: 'F', op: 0.6, mt: 12, lower: 1 } },
       t02: { lines: { size: 62, lh: 1.24, ls: 0.005, w: 500, fam: 'G', fam2: 'F' } },
       t03: { head: { size: 26, lh: 1.15, ls: 0.14, w: 500, fam: 'G', fam2: 'F', op: 0.82 },
@@ -206,7 +212,7 @@
     }
   }
 
-  function build(kind, data, lang, mode) {
+  function build(kind, data, lang, mode, key) {
     var S = SPEC[lang] || SPEC.kr;
     var ink = mode === 'dark' ? '#111111' : '#FFFFFF';
     var rule = mode === 'dark' ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.45)';
@@ -216,13 +222,14 @@
 
     if (kind === '01') {
       var p1 = S.t01;
+      var big1 = (SERIF_TITLE[lang] && SERIF_TITLE[lang][key] && p1.t1serif) || p1.t1;
       W = S.W; innerW = W - pad * 2;
-      var s1 = fit(transform(data.l1 || '', p1.t1), p1.t1, innerW);
+      var s1 = fit(transform(data.l1 || '', big1), big1, innerW);
       var s2 = fit(transform(data.l2 || '', p1.t2), p1.t2, innerW);
-      var b1 = measureBlock(data.l1 || '', p1.t1, s1, innerW);
+      var b1 = measureBlock(data.l1 || '', big1, s1, innerW);
       var b2 = measureBlock(data.l2 || '', p1.t2, s2, innerW);
       y = pad;
-      blockOps(ops, b1, p1.t1, W / 2, y, 'center', ink);
+      blockOps(ops, b1, big1, W / 2, y, 'center', ink);
       y += b1.h + p1.t2.mt;
       blockOps(ops, b2, p1.t2, W / 2, y, 'center', ink);
       y += b2.h;
@@ -425,8 +432,8 @@
     ctx.globalAlpha = 1;
   }
 
-  function renderCanvas(kind, data, lang, mode) {
-    var scene = build(kind, data, lang, mode);
+  function renderCanvas(kind, data, lang, mode, key) {
+    var scene = build(kind, data, lang, mode, key);
     var c = document.createElement('canvas');
     c.width = Math.round(scene.w * DSF);
     c.height = Math.round(scene.h * DSF);
@@ -539,7 +546,7 @@
   }
 
   function drawPreview() {
-    var c = renderCanvas(state.kind, state.data, state.lang, state.mode);
+    var c = renderCanvas(state.kind, state.data, state.lang, state.mode, state.key);
     var cv = document.getElementById('ed-canvas');
     cv.width = c.width;
     cv.height = c.height;
@@ -731,7 +738,8 @@
     var wants = [
       '500 100px "Freesentation"', '700 100px "Freesentation"',
       '400 100px "Glacial Indifference"', '700 100px "Glacial Indifference"',
-      '400 100px "Libre Caslon Text"', 'italic 400 100px "Libre Caslon Text"'
+      '400 100px "Libre Caslon Text"', 'italic 400 100px "Libre Caslon Text"',
+      'italic 700 100px "Playfair Display"'
     ];
     var jobs = wants.map(function (f) {
       try { return document.fonts.load(f); } catch (e) { return Promise.resolve(); }

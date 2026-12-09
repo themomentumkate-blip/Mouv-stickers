@@ -338,7 +338,7 @@ window.STICKER_COPY = [
   "key": "collagen",
   "kr": {
    "01": {
-    "l1": "하루 한 포",
+    "l1": "Sip & Glow",
     "l2": "inner beauty"
    },
    "02": {
