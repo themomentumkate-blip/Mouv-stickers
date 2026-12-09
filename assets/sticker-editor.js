@@ -224,15 +224,21 @@
       var p1 = S.t01;
       var big1 = (SERIF_TITLE[lang] && SERIF_TITLE[lang][key] && p1.t1serif) || p1.t1;
       W = S.W; innerW = W - pad * 2;
+      /* no subtitle -> title alone: no .t2 line, no 12px gap, and the card
+         crops tight around the one line (exactly like the static PNGs) */
+      var sub1 = String(data.l2 == null ? '' : data.l2).trim();
       var s1 = fit(transform(data.l1 || '', big1), big1, innerW);
-      var s2 = fit(transform(data.l2 || '', p1.t2), p1.t2, innerW);
       var b1 = measureBlock(data.l1 || '', big1, s1, innerW);
-      var b2 = measureBlock(data.l2 || '', p1.t2, s2, innerW);
       y = pad;
       blockOps(ops, b1, big1, W / 2, y, 'center', ink);
-      y += b1.h + p1.t2.mt;
-      blockOps(ops, b2, p1.t2, W / 2, y, 'center', ink);
-      y += b2.h;
+      y += b1.h;
+      if (sub1) {
+        var s2 = fit(transform(sub1, p1.t2), p1.t2, innerW);
+        var b2 = measureBlock(sub1, p1.t2, s2, innerW);
+        y += p1.t2.mt;
+        blockOps(ops, b2, p1.t2, W / 2, y, 'center', ink);
+        y += b2.h;
+      }
       H = y + pad;
 
     } else if (kind === '02') {

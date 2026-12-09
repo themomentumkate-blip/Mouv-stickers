@@ -339,7 +339,7 @@ window.STICKER_COPY = [
   "kr": {
    "01": {
     "l1": "Sip & Glow",
-    "l2": "inner beauty"
+    "l2": ""
    },
    "02": {
     "lines": [
