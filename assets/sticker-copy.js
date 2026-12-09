@@ -380,8 +380,8 @@ window.STICKER_COPY = [
     ]
    },
    "06": {
-    "tag": "먹는 결광",
-    "sub": "MOUV. INNER BEAUTY"
+    "tag": "마시는 스킨케어",
+    "sub": "SIP & GLOW"
    },
    "07": {
     "items": [
