@@ -6,6 +6,15 @@
 <title>MOUV. · 제품 스티커</title>
 <meta name="description" content="MOUV. PRODUCT STICKERS — 뉴스킨 제품별 투명 PNG 스티커. 인스타 스토리에 그대로 붙여 쓰세요.">
 <style>
+  /* the same faces the sticker PNGs were drawn with — used by the text editor */
+  @font-face { font-family: 'Freesentation'; font-weight: 500; font-style: normal; font-display: swap; src: url('assets/fonts/Freesentation-5Medium.woff2') format('woff2'); }
+  @font-face { font-family: 'Freesentation'; font-weight: 700; font-style: normal; font-display: swap; src: url('assets/fonts/Freesentation-7Bold.woff2') format('woff2'); }
+  @font-face { font-family: 'Lora'; font-weight: 400; font-style: italic; font-display: swap; src: url('assets/fonts/Lora-Italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Glacial Indifference'; font-weight: 400; font-style: normal; font-display: swap; src: url('assets/fonts/GlacialIndifference-Regular.woff2') format('woff2'); }
+  @font-face { font-family: 'Glacial Indifference'; font-weight: 700; font-style: normal; font-display: swap; src: url('assets/fonts/GlacialIndifference-Bold.woff2') format('woff2'); }
+  @font-face { font-family: 'Libre Caslon Text'; font-weight: 400; font-style: normal; font-display: swap; src: url('assets/fonts/LibreCaslonText-Regular.woff2') format('woff2'); }
+  @font-face { font-family: 'Libre Caslon Text'; font-weight: 400; font-style: italic; font-display: swap; src: url('assets/fonts/LibreCaslonText-Italic.woff2') format('woff2'); }
+
   :root {
     --bg: #26201e;
     --card: #322a27;
@@ -190,6 +199,91 @@
     cursor: pointer;
   }
   footer { text-align: center; font-size: 11px; color: var(--muted); margin-top: 34px; letter-spacing: 0.06em; padding: 0 18px; }
+
+  /* ── ✏️ 문구 수정 ─────────────────────────────────────────────── */
+  .edit-btn {
+    appearance: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--pink);
+    border: 1px dashed var(--dl-border);
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .card img.edited { outline: 1px dashed rgba(220, 188, 174, 0.45); outline-offset: 5px; border-radius: 6px; }
+  .card .edited-tag {
+    display: inline-block; font-size: 10px; letter-spacing: 0.08em; color: var(--pink);
+    border: 1px solid var(--chip-border); border-radius: 999px; padding: 2px 8px; margin-left: 6px;
+    vertical-align: 1px;
+  }
+  body.editor-open { overflow: hidden; }
+  .editor { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+  .editor[hidden] { display: none; }
+  .editor-backdrop {
+    position: absolute; inset: 0; background: rgba(18, 14, 12, 0.55);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    opacity: 0; transition: opacity 0.22s ease;
+  }
+  .editor.show .editor-backdrop { opacity: 1; }
+  .editor-sheet {
+    position: relative; width: 100%; max-width: 540px; max-height: 92vh; max-height: 92dvh;
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--card); color: var(--cream); border: 1px solid var(--border);
+    border-radius: 22px 22px 0 0; padding: 18px 16px calc(14px + env(safe-area-inset-bottom));
+    transform: translateY(14px); opacity: 0; transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+  .editor.show .editor-sheet { transform: none; opacity: 1; }
+  .editor-x {
+    position: absolute; top: 10px; right: 10px; appearance: none; background: transparent;
+    border: none; color: var(--muted); font-size: 15px; line-height: 1; padding: 8px; cursor: pointer;
+  }
+  .ed-kicker { font-size: 10px; letter-spacing: 0.22em; color: var(--pink); font-weight: 600; margin-bottom: 7px; }
+  .ed-title { font-size: 16px; font-weight: 700; margin-bottom: 5px; padding-right: 26px; }
+  .ed-hint { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
+  .editor-stage {
+    position: relative; flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+    background: #211c1a; border: 1px solid var(--border); border-radius: 14px;
+    padding: 10px; min-height: 110px; overflow: hidden; transition: background 0.25s ease;
+  }
+  body.light-mode .editor-stage { background: #efe9e3; }
+  .editor-stage.dark-ink { background: #f7f2ed; }
+  #ed-canvas { display: block; max-width: 100%; }
+  .ed-busy {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--cream); background: rgba(38, 32, 30, 0.72);
+  }
+  .ed-busy.show { display: flex; }
+  .ed-fields {
+    flex: 1 1 auto; min-height: 0; margin: 14px 0 4px; overflow-y: auto;
+    -webkit-overflow-scrolling: touch; padding-right: 2px; overscroll-behavior: contain;
+  }
+  .ed-field { display: block; margin-bottom: 8px; }
+  .ed-field span { display: block; font-size: 10.5px; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+  .ed-field input {
+    width: 100%; background: rgba(220, 188, 174, 0.08); border: 1px solid var(--chip-border);
+    border-radius: 10px; color: var(--cream); font-family: inherit; font-size: 16px; padding: 9px 11px;
+  }
+  body.light-mode .ed-field input { background: rgba(139, 122, 108, 0.06); }
+  .ed-field input:focus { outline: none; border-color: var(--pink); background: rgba(220, 188, 174, 0.15); }
+  .ed-group { margin-bottom: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .ed-group-t { font-size: 10px; letter-spacing: 0.2em; color: var(--pink); margin-bottom: 6px; }
+  .ed-actions { flex: 0 0 auto; display: flex; gap: 8px; margin-top: 10px; }
+  .ed-btn {
+    flex: 1; appearance: none; font-family: inherit; font-size: 12.5px; font-weight: 600;
+    border-radius: 999px; padding: 12px 8px; cursor: pointer; border: 1px solid transparent;
+    background: var(--pink); color: var(--btn-ink);
+  }
+  .ed-btn.ghost { flex: 0 0 auto; padding: 12px 15px; background: transparent; color: var(--muted); border-color: var(--chip-border); }
+  .ed-toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 10px);
+    background: #26201e; color: #f5efe9; border: 1px solid rgba(220, 188, 174, 0.4);
+    font-size: 12.5px; padding: 10px 16px; border-radius: 999px; opacity: 0;
+    pointer-events: none; transition: all 0.2s ease; z-index: 60; max-width: 86vw; text-align: center;
+  }
+  .ed-toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .ed-toast.good { border-color: #8fb896; }
 </style>
 </head>
 <body>
@@ -221,6 +315,8 @@
   <main class="grid" id="sticker-grid"></main>
   <footer>MOUV. · keito</footer>
 
+  <script src="assets/sticker-copy.js"></script>
+  <script src="assets/sticker-editor.js"></script>
   <script>
     const KR_LABELS = ['01 · 타이틀', '02 · 핵심 포인트', '03 · 핵심 포인트', '04 · 체크리스트', '05 · 사용 TIP', '06 · 한 줄 문구', '07 · 핵심 4가지'];
     const EN_LABELS = ['01 · Title', '02 · Key Benefit', '03 · Ingredients & Tech', '04 · 4-Point Checklist', '05 · How to Use', '06 · Tagline', '07 · 4 Key Benefits'];
@@ -231,6 +327,7 @@
         label: (lang === 'kr' ? KR_LABELS : EN_LABELS)[i],
         file: `${key}-${s}.png`,
         dl: `${key}-${lang}-${SLUGS[i].slice(0, 2)}.png`,
+        kind: SLUGS[i].slice(0, 2),
         big: SLUGS[i] === '07-key4'
       }));
       return { key, dir, kr, en, stickers: { kr: build('kr'), en: build('en') } };
@@ -304,11 +401,11 @@
           { label: '04 · love your gut', file: 'nubiome-s2.png', dl: '뉴바이옴-04-love-your-gut.png', original: true, shared: true },
           { label: '05 · Proven Results A', file: 'nubiome-s3.png', dl: '뉴바이옴-05-결과-A.png', original: true, shared: true },
           { label: '06 · Proven Results B', file: 'nubiome-s4.png', dl: '뉴바이옴-06-결과-B.png', original: true, shared: true },
-          { label: '07 · 핵심 포인트', file: 'nubiome-03-tech.png', dl: 'nubiome-kr-07.png' },
-          { label: '08 · 체크리스트', file: 'nubiome-04-checklist.png', dl: 'nubiome-kr-08.png' },
-          { label: '09 · 사용 TIP', file: 'nubiome-05-routine.png', dl: 'nubiome-kr-09.png' },
-          { label: '10 · 한 줄 문구', file: 'nubiome-06-tagline.png', dl: 'nubiome-kr-10.png' },
-          { label: '11 · 핵심 4가지', file: 'nubiome-07-key4.png', dl: 'nubiome-kr-11.png', big: true }
+          { label: '07 · 핵심 포인트', file: 'nubiome-03-tech.png', dl: 'nubiome-kr-07.png', kind: '03' },
+          { label: '08 · 체크리스트', file: 'nubiome-04-checklist.png', dl: 'nubiome-kr-08.png', kind: '04' },
+          { label: '09 · 사용 TIP', file: 'nubiome-05-routine.png', dl: 'nubiome-kr-09.png', kind: '05' },
+          { label: '10 · 한 줄 문구', file: 'nubiome-06-tagline.png', dl: 'nubiome-kr-10.png', kind: '06' },
+          { label: '11 · 핵심 4가지', file: 'nubiome-07-key4.png', dl: 'nubiome-kr-11.png', kind: '07', big: true }
         ],
         en: [
           { label: '01 · NuBiome Pack', file: 'nubiome-pack.png', dl: 'nubiome-01-pack.png', original: true, shared: true },
@@ -317,11 +414,11 @@
           { label: '04 · love your gut', file: 'nubiome-s2.png', dl: 'nubiome-04-love-your-gut.png', original: true, shared: true },
           { label: '05 · Proven Results A', file: 'nubiome-s3.png', dl: 'nubiome-05-results-a.png', original: true, shared: true },
           { label: '06 · Proven Results B', file: 'nubiome-s4.png', dl: 'nubiome-06-results-b.png', original: true, shared: true },
-          { label: '07 · Ingredients & Tech', file: 'nubiome-03-tech.png', dl: 'nubiome-en-07.png' },
-          { label: '08 · 4-Point Checklist', file: 'nubiome-04-checklist.png', dl: 'nubiome-en-08.png' },
-          { label: '09 · How to Use', file: 'nubiome-05-routine.png', dl: 'nubiome-en-09.png' },
-          { label: '10 · Tagline', file: 'nubiome-06-tagline.png', dl: 'nubiome-en-10.png' },
-          { label: '11 · 4 Key Benefits', file: 'nubiome-07-key4.png', dl: 'nubiome-en-11.png', big: true }
+          { label: '07 · Ingredients & Tech', file: 'nubiome-03-tech.png', dl: 'nubiome-en-07.png', kind: '03' },
+          { label: '08 · 4-Point Checklist', file: 'nubiome-04-checklist.png', dl: 'nubiome-en-08.png', kind: '04' },
+          { label: '09 · How to Use', file: 'nubiome-05-routine.png', dl: 'nubiome-en-09.png', kind: '05' },
+          { label: '10 · Tagline', file: 'nubiome-06-tagline.png', dl: 'nubiome-en-10.png', kind: '06' },
+          { label: '11 · 4 Key Benefits', file: 'nubiome-07-key4.png', dl: 'nubiome-en-11.png', kind: '07', big: true }
         ]
       }
     };
@@ -393,8 +490,8 @@
       document.getElementById('btn-dark-bg').textContent = isEn() ? '🌙 For Dark BG' : '🌙 어두운 배경용';
       document.getElementById('btn-light-bg').textContent = isEn() ? '☀️ For Light BG' : '☀️ 흰색 배경용';
       document.getElementById('how-box').innerHTML = isEn()
-        ? '<strong>📋 Copy Transparent</strong> → IG Story <strong>Aa → Paste</strong><br>Or <strong>📥 Save to Photos</strong> → tap <strong>Save Image</strong> ✨'
-        : "<strong>📋 투명 복사</strong> → 인스타 스토리 <strong>Aa → 붙여넣기</strong><br>또는 <strong>📥 사진첩 저장</strong> → <strong>'이미지 저장'</strong> 누르면 앨범에 저장돼요 ✨";
+        ? '<strong>📋 Copy Transparent</strong> → IG Story <strong>Aa → Paste</strong><br>Or <strong>📥 Save to Photos</strong> → tap <strong>Save Image</strong> ✨<br><strong>✏️ Edit</strong> → retype the copy, then copy or save it'
+        : "<strong>📋 투명 복사</strong> → 인스타 스토리 <strong>Aa → 붙여넣기</strong><br>또는 <strong>📥 사진첩 저장</strong> → <strong>'이미지 저장'</strong> 누르면 앨범에 저장돼요<br><strong>✏️ 문구 수정</strong> → 내 문장으로 바꿔서 그대로 복사·저장";
       const noteEl = document.getElementById('origin-note');
       if (p.note) {
         noteEl.textContent = isEn() ? p.note.en : p.note.kr;
@@ -406,6 +503,63 @@
       document.title = isEn() ? 'MOUV. · Product Stickers' : 'MOUV. · 제품 스티커';
     }
 
+    /* ── 문구 수정 ────────────────────────────────────────────────
+       edited stickers are kept in localStorage and drawn on <canvas> by
+       assets/sticker-editor.js, so the card shows Kate's own words and
+       투명 복사 / 사진첩 저장 hand out that version too. */
+    const editCanvases = {};   // "key|lang|kind" -> canvas of the edited sticker
+
+    function copyFor(key, kind, lang) {
+      const bag = window.STICKER_COPY || [];
+      const p = bag.filter((x) => x.key === key)[0];
+      return p && p[lang] ? p[lang][kind] : null;
+    }
+
+    function savedEdit(key, kind, lang) {
+      try {
+        const a = JSON.parse(localStorage.getItem('mouv_sticker_edits') || '{}');
+        return a[lang] && a[lang][key] ? a[lang][key][kind] : null;
+      } catch (e) { return null; }
+    }
+
+    function renderEditedCards() {
+      document.querySelectorAll('.card[data-ek]').forEach((card) => {
+        const ek = card.dataset.ek;
+        const parts = ek.split('|');
+        const data = savedEdit(parts[0], parts[2], parts[1]);
+        const img = card.querySelector('img');
+        if (!data || !window.StickerEditor) {
+          if (img && img.dataset.base) { img.src = img.dataset.base; img.classList.remove('edited'); }
+          delete editCanvases[ek];
+          const tag = card.querySelector('.edited-tag');
+          if (tag) tag.remove();
+          return;
+        }
+        try {
+          const c = window.StickerEditor.renderCanvas(parts[2], data, parts[1], currentMode);
+          editCanvases[ek] = c;
+          if (img) {
+            if (!img.dataset.base) img.dataset.base = img.getAttribute('src');
+            img.src = c.toDataURL('image/png');
+            img.classList.add('edited');
+          }
+          const label = card.querySelector('.label');
+          if (label && !card.querySelector('.edited-tag')) {
+            const t = document.createElement('span');
+            t.className = 'edited-tag';
+            t.textContent = isEn() ? 'edited' : '수정됨';
+            label.appendChild(t);
+          }
+        } catch (e) {}
+      });
+    }
+
+    async function openEditor(key, kind, label, name) {
+      if (!window.StickerEditor) return;
+      if (window.StickerEditor.loadFonts) await window.StickerEditor.loadFonts();
+      window.StickerEditor.open({ key, kind, label, name, lang: currentLang, mode: currentMode });
+    }
+
     function renderGrid() {
       const grid = document.getElementById('sticker-grid');
       const list = prod().stickers[currentLang];
@@ -413,20 +567,25 @@
       const dlPrefix = currentMode === 'dark' ? (isEn() ? 'dark-' : '다크글씨-') : '';
       const copyLabel = isEn() ? '📋 Copy Transparent' : '📋 투명 복사';
       const saveLabel = isEn() ? '📥 Save to Photos' : '📥 사진첩 저장';
+      const editLabel = isEn() ? '✏️ Edit' : '✏️ 문구 수정';
       grid.innerHTML = list.map((s) => {
         const src = s.shared ? 'assets/' + prod().dir + s.file : prefix + s.file;
         const dlName = (s.shared || !dlPrefix) ? s.dl : dlPrefix + s.dl;
+        const canEdit = s.kind && copyFor(prod().key, s.kind, currentLang);
+        const ek = canEdit ? `${prod().key}|${currentLang}|${s.kind}` : '';
         return `
-        <div class="card${(prod().same || s.original) ? ' original' : ''}${s.big ? ' big' : ''}">
+        <div class="card${(prod().same || s.original) ? ' original' : ''}${s.big ? ' big' : ''}"${canEdit ? ` data-ek="${ek}"` : ''}>
           <div class="label">${s.label}</div>
           <img src="${src}" alt="${s.label}" loading="lazy">
           <div class="actions">
-            <button class="copy-btn" onclick="copyPng(this, '${src}')">${copyLabel}</button>
-            <button class="dl-btn" onclick="saveToPhotos('${src}', '${dlName}')">${saveLabel}</button>
+            <button class="copy-btn" onclick="copyPng(this, '${src}', '${ek}')">${copyLabel}</button>
+            <button class="dl-btn" onclick="saveToPhotos('${src}', '${dlName}', '${ek}')">${saveLabel}</button>
+            ${canEdit ? `<button class="edit-btn" onclick="openEditor('${prod().key}', '${s.kind}', '${s.label.replace(/'/g, "\\'")}', '${(isEn() ? prod().en : prod().kr).replace(/'/g, "\\'")}')">${editLabel}</button>` : ''}
           </div>
         </div>
       `;
       }).join('');
+      renderEditedCards();
     }
 
     function persist() {
@@ -458,11 +617,17 @@
     function setLang(lang) { currentLang = lang; renderAll(); }
     function setMode(mode) { currentMode = mode; renderAll(); }
 
-    async function copyPng(btn, url) {
+    function blobFor(ek, url) {
+      const c = ek && editCanvases[ek];
+      if (c) return new Promise((res) => c.toBlob((b) => res(b), 'image/png'));
+      return fetch(url).then((r) => r.blob());
+    }
+
+    async function copyPng(btn, url, ek) {
       const orig = btn.textContent;
       try {
         const item = new ClipboardItem({
-          'image/png': fetch(url).then(r => r.blob())
+          'image/png': blobFor(ek, url)
         });
         await navigator.clipboard.write([item]);
         btn.textContent = isEn() ? '✓ Copied! Paste in Story' : '✓ 복사 완료! 스토리에 붙여넣기';
@@ -477,23 +642,31 @@
       }
     }
 
-    async function saveToPhotos(url, filename) {
+    async function saveToPhotos(url, filename, ek) {
       try {
-        const blob = await fetch(url).then(r => r.blob());
+        const blob = await blobFor(ek, url);
         const file = new File([blob], filename, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file], title: filename });
           return;
         }
+        const obj = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = obj;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(obj), 4000);
       } catch (e) {
         if (e && e.name === 'AbortError') return;
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
       }
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
     }
 
     // deep link: #lumispa
@@ -509,6 +682,13 @@
     applyHash();
 
     renderAll();
+    if (window.StickerEditor) {
+      window.StickerEditor.loadFonts().then(() => {
+        /* the edits stored on this phone can only be drawn once the faces are live */
+        renderEditedCards();
+      });
+      document.addEventListener('sticker-editor-close', renderAll);
+    }
   </script>
 </body>
 </html>
