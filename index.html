@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>MOUV. · 스티커 아카이브</title>
-<meta name="description" content="MOUV. STICKER ARCHIVE — 뉴스킨 제품별 투명 PNG 스티커. 인스타 스토리에 그대로 붙여 쓰세요.">
+<title>MOUV. · 제품 스티커</title>
+<meta name="description" content="MOUV. PRODUCT STICKERS — 뉴스킨 제품별 투명 PNG 스티커. 인스타 스토리에 그대로 붙여 쓰세요.">
 <style>
   :root {
     --bg: #26201e;
@@ -153,6 +153,16 @@
     display: block;
     margin: 0 auto 14px;
   }
+  .card.original img { max-height: none; width: 100%; border-radius: 14px; }
+  body.light-mode .card.original img { background: #241e1b; }
+  .note {
+    margin: 0 18px 18px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--muted);
+    text-align: center;
+  }
+  .note.hidden { display: none; }
   .actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
   .copy-btn {
     appearance: none;
@@ -183,8 +193,8 @@
 </head>
 <body>
   <header>
-    <div class="brand">MOUV. STICKER ARCHIVE</div>
-    <h1 id="page-title">구슬이 · 스티커 9종</h1>
+    <div class="brand">MOUV. PRODUCT STICKERS</div>
+    <h1 id="page-title">제품 스티커</h1>
     <div class="count" id="page-count"></div>
     <div class="switches">
       <div class="mode-switch">
@@ -204,6 +214,8 @@
     <strong>📋 투명 복사</strong> → 인스타 스토리 <strong>Aa → 붙여넣기</strong><br>
     또는 <strong>📥 사진첩 저장</strong> → <strong>'이미지 저장'</strong> 누르면 앨범에 저장돼요 ✨
   </div>
+
+  <div class="note hidden" id="origin-note"></div>
 
   <main class="grid" id="sticker-grid"></main>
   <footer>MOUV. · keito</footer>
@@ -249,12 +261,61 @@
       }
     };
 
+    const MUD = {
+      key: 'mud', dir: 'mud/', kr: '머드팩', en: 'Marine Mud', same: true,
+      note: {
+        kr: '직접 만든 원본 PNG 8종 · 흰 글씨라 🌙 어두운 배경에 붙여주세요',
+        en: 'Original custom PNGs · white artwork, made for dark backgrounds'
+      },
+      stickers: {
+        kr: [
+          { label: '01 · 핵심 4가지', file: 'mud-1.png', dl: '머드팩-01-핵심4가지.png' },
+          { label: '02 · 타이틀 (NATURE TO SKIN)', file: 'mud-5.png', dl: '머드팩-02-타이틀.png' },
+          { label: '03 · mud detox mask', file: 'mud-2a.png', dl: '머드팩-03-머드디톡스.png' },
+          { label: '04 · 50+ 미네랄', file: 'mud-3a.png', dl: '머드팩-04-미네랄.png' },
+          { label: '05 · 모공 청소', file: 'mud-6.png', dl: '머드팩-05-모공청소.png' },
+          { label: '06 · 제품 컷 (튜브 + 머드)', file: 'mud-2b.png', dl: '머드팩-06-제품컷.png' },
+          { label: '07 · 제품 단독 컷', file: 'mud-3b.png', dl: '머드팩-07-단독컷.png' },
+          { label: '08 · $0.25 기부', file: 'mud-4.png', dl: '머드팩-08-기부.png' }
+        ],
+        en: [
+          { label: '01 · Four Points', file: 'mud-1.png', dl: 'marine-mud-01-four-points.png' },
+          { label: '02 · Title (NATURE TO SKIN)', file: 'mud-5.png', dl: 'marine-mud-02-title.png' },
+          { label: '03 · mud detox mask', file: 'mud-2a.png', dl: 'marine-mud-03-detox-mask.png' },
+          { label: '04 · 50+ Minerals', file: 'mud-3a.png', dl: 'marine-mud-04-minerals.png' },
+          { label: '05 · Detox Your Pores', file: 'mud-6.png', dl: 'marine-mud-05-pores.png' },
+          { label: '06 · Product Shot', file: 'mud-2b.png', dl: 'marine-mud-06-product.png' },
+          { label: '07 · Tube Only', file: 'mud-3b.png', dl: 'marine-mud-07-tube.png' },
+          { label: '08 · $0.25 Gives Back', file: 'mud-4.png', dl: 'marine-mud-08-donation.png' }
+        ]
+      }
+    };
+
+    const NUBIOME = makeSix('nubiome', 'nubiome/', '뉴바이옴', 'Nu Biome');
+    NUBIOME.stickers.kr.push(
+      { label: '07 · 뉴바이옴 무배경', file: 'nubiome-pack.png', dl: '뉴바이옴-07-무배경.png', original: true, shared: true },
+      { label: '08 · 파인애플', file: 'nubiome-pineapple.png', dl: '뉴바이옴-08-파인애플.png', original: true, shared: true },
+      { label: '09 · 성분 3가지', file: 'nubiome-s1.png', dl: '뉴바이옴-09-성분3가지.png', original: true, shared: true },
+      { label: '10 · love your gut', file: 'nubiome-s2.png', dl: '뉴바이옴-10-love-your-gut.png', original: true, shared: true },
+      { label: '11 · Proven Results A', file: 'nubiome-s3.png', dl: '뉴바이옴-11-결과-A.png', original: true, shared: true },
+      { label: '12 · Proven Results B', file: 'nubiome-s4.png', dl: '뉴바이옴-12-결과-B.png', original: true, shared: true }
+    );
+    NUBIOME.stickers.en.push(
+      { label: '07 · NuBiome Pack', file: 'nubiome-pack.png', dl: 'nubiome-07-pack.png', original: true, shared: true },
+      { label: '08 · Pineapple', file: 'nubiome-pineapple.png', dl: 'nubiome-08-pineapple.png', original: true, shared: true },
+      { label: '09 · Three Ingredients', file: 'nubiome-s1.png', dl: 'nubiome-09-ingredients.png', original: true, shared: true },
+      { label: '10 · love your gut', file: 'nubiome-s2.png', dl: 'nubiome-10-love-your-gut.png', original: true, shared: true },
+      { label: '11 · Proven Results A', file: 'nubiome-s3.png', dl: 'nubiome-11-results-a.png', original: true, shared: true },
+      { label: '12 · Proven Results B', file: 'nubiome-s4.png', dl: 'nubiome-12-results-b.png', original: true, shared: true }
+    );
+
     const PRODUCTS = [
       PEARLS,
+      MUD,
       makeSix('lumispa', 'lumispa/', '루미스파', 'LumiSpa'),
       makeSix('wellspa', 'wellspa/', '웰스파', 'WellSpa'),
       makeSix('collagen', 'collagen/', '콜라겐', 'Collagen+'),
-      makeSix('nubiome', 'nubiome/', '뉴바이옴', 'Nu Biome'),
+      NUBIOME,
       makeSix('msmart', 'msmart/', 'M-Smart', 'M-Smart'),
       makeSix('meta', 'meta/', '메타', 'Meta'),
       makeSix('retinol', 'retinol/', '레티놀', 'Retinol'),
@@ -280,6 +341,7 @@
 
     function assetPrefix() {
       const p = prod();
+      if (p.same) return 'assets/' + p.dir;
       if (currentLang === 'en') return 'assets/' + p.dir + (currentMode === 'dark' ? 'en-dark/' : 'en/');
       return 'assets/' + p.dir + (currentMode === 'dark' ? 'dark/' : '');
     }
@@ -299,19 +361,24 @@
 
     function updateHeaderText() {
       const p = prod();
-      document.getElementById('page-title').textContent = isEn()
-        ? `${p.en} · ${p.stickers.en.length} Stickers`
-        : `${p.kr} · 스티커 ${p.stickers.kr.length}종`;
+      document.getElementById('page-title').textContent = isEn() ? 'Product Stickers' : '제품 스티커';
       document.getElementById('page-count').textContent = isEn()
-        ? `${PRODUCTS.length} products · ${totalStickers()} stickers`
-        : `${PRODUCTS.length}개 제품 · ${totalStickers()}종 스티커`;
+        ? `${p.en} · ${p.stickers.en.length} stickers · ${PRODUCTS.length} products`
+        : `${p.kr} · ${p.stickers.kr.length}종 · ${PRODUCTS.length}개 제품`;
       document.getElementById('btn-dark-bg').textContent = isEn() ? '🌙 For Dark BG' : '🌙 어두운 배경용';
       document.getElementById('btn-light-bg').textContent = isEn() ? '☀️ For Light BG' : '☀️ 흰색 배경용';
       document.getElementById('how-box').innerHTML = isEn()
         ? '<strong>📋 Copy Transparent</strong> → IG Story <strong>Aa → Paste</strong><br>Or <strong>📥 Save to Photos</strong> → tap <strong>Save Image</strong> ✨'
         : "<strong>📋 투명 복사</strong> → 인스타 스토리 <strong>Aa → 붙여넣기</strong><br>또는 <strong>📥 사진첩 저장</strong> → <strong>'이미지 저장'</strong> 누르면 앨범에 저장돼요 ✨";
-      if (isEn()) document.title = `MOUV. STICKER ARCHIVE · ${p.en}`;
-      else document.title = `MOUV. STICKER ARCHIVE · ${p.kr}`;
+      const noteEl = document.getElementById('origin-note');
+      if (p.note) {
+        noteEl.textContent = isEn() ? p.note.en : p.note.kr;
+        noteEl.classList.remove('hidden');
+      } else {
+        noteEl.textContent = '';
+        noteEl.classList.add('hidden');
+      }
+      document.title = isEn() ? 'MOUV. · Product Stickers' : 'MOUV. · 제품 스티커';
     }
 
     function renderGrid() {
@@ -321,16 +388,20 @@
       const dlPrefix = currentMode === 'dark' ? (isEn() ? 'dark-' : '다크글씨-') : '';
       const copyLabel = isEn() ? '📋 Copy Transparent' : '📋 투명 복사';
       const saveLabel = isEn() ? '📥 Save to Photos' : '📥 사진첩 저장';
-      grid.innerHTML = list.map((s) => `
-        <div class="card">
+      grid.innerHTML = list.map((s) => {
+        const src = s.shared ? 'assets/' + prod().dir + s.file : prefix + s.file;
+        const dlName = (s.shared || !dlPrefix) ? s.dl : dlPrefix + s.dl;
+        return `
+        <div class="card${(prod().same || s.original) ? ' original' : ''}">
           <div class="label">${s.label}</div>
-          <img src="${prefix}${s.file}" alt="${s.label}" loading="lazy">
+          <img src="${src}" alt="${s.label}" loading="lazy">
           <div class="actions">
-            <button class="copy-btn" onclick="copyPng(this, '${prefix}${s.file}')">${copyLabel}</button>
-            <button class="dl-btn" onclick="saveToPhotos('${prefix}${s.file}', '${dlPrefix}${s.dl}')">${saveLabel}</button>
+            <button class="copy-btn" onclick="copyPng(this, '${src}')">${copyLabel}</button>
+            <button class="dl-btn" onclick="saveToPhotos('${src}', '${dlName}')">${saveLabel}</button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function persist() {
