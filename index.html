@@ -293,23 +293,38 @@
       }
     };
 
-    const NUBIOME = makeSix('nubiome', 'nubiome/', '뉴바이옴', 'Nu Biome');
-    NUBIOME.stickers.kr.push(
-      { label: '08 · 뉴바이옴 무배경', file: 'nubiome-pack.png', dl: '뉴바이옴-08-무배경.png', original: true, shared: true },
-      { label: '09 · 파인애플', file: 'nubiome-pineapple.png', dl: '뉴바이옴-09-파인애플.png', original: true, shared: true },
-      { label: '10 · 성분 3가지', file: 'nubiome-s1.png', dl: '뉴바이옴-10-성분3가지.png', original: true, shared: true },
-      { label: '11 · love your gut', file: 'nubiome-s2.png', dl: '뉴바이옴-11-love-your-gut.png', original: true, shared: true },
-      { label: '12 · Proven Results A', file: 'nubiome-s3.png', dl: '뉴바이옴-12-결과-A.png', original: true, shared: true },
-      { label: '13 · Proven Results B', file: 'nubiome-s4.png', dl: '뉴바이옴-13-결과-B.png', original: true, shared: true }
-    );
-    NUBIOME.stickers.en.push(
-      { label: '08 · NuBiome Pack', file: 'nubiome-pack.png', dl: 'nubiome-08-pack.png', original: true, shared: true },
-      { label: '09 · Pineapple', file: 'nubiome-pineapple.png', dl: 'nubiome-09-pineapple.png', original: true, shared: true },
-      { label: '10 · Three Ingredients', file: 'nubiome-s1.png', dl: 'nubiome-10-ingredients.png', original: true, shared: true },
-      { label: '11 · love your gut', file: 'nubiome-s2.png', dl: 'nubiome-11-love-your-gut.png', original: true, shared: true },
-      { label: '12 · Proven Results A', file: 'nubiome-s3.png', dl: 'nubiome-12-results-a.png', original: true, shared: true },
-      { label: '13 · Proven Results B', file: 'nubiome-s4.png', dl: 'nubiome-13-results-b.png', original: true, shared: true }
-    );
+    const NUBIOME = {
+      key: 'nubiome', dir: 'nubiome/', kr: '뉴바이옴', en: 'Nu Biome',
+      stickers: {
+        kr: [
+          // 직접 만든 원본 PNG — 맨 위
+          { label: '01 · 뉴바이옴 무배경', file: 'nubiome-pack.png', dl: '뉴바이옴-01-무배경.png', original: true, shared: true },
+          { label: '02 · 파인애플', file: 'nubiome-pineapple.png', dl: '뉴바이옴-02-파인애플.png', original: true, shared: true },
+          { label: '03 · 성분 3가지', file: 'nubiome-s1.png', dl: '뉴바이옴-03-성분3가지.png', original: true, shared: true },
+          { label: '04 · love your gut', file: 'nubiome-s2.png', dl: '뉴바이옴-04-love-your-gut.png', original: true, shared: true },
+          { label: '05 · Proven Results A', file: 'nubiome-s3.png', dl: '뉴바이옴-05-결과-A.png', original: true, shared: true },
+          { label: '06 · Proven Results B', file: 'nubiome-s4.png', dl: '뉴바이옴-06-결과-B.png', original: true, shared: true },
+          { label: '07 · 핵심 성분·기술', file: 'nubiome-03-tech.png', dl: 'nubiome-kr-07.png' },
+          { label: '08 · 체크리스트', file: 'nubiome-04-checklist.png', dl: 'nubiome-kr-08.png' },
+          { label: '09 · 사용 TIP', file: 'nubiome-05-routine.png', dl: 'nubiome-kr-09.png' },
+          { label: '10 · 한 줄 문구', file: 'nubiome-06-tagline.png', dl: 'nubiome-kr-10.png' },
+          { label: '11 · 핵심 4가지', file: 'nubiome-07-key4.png', dl: 'nubiome-kr-11.png', big: true }
+        ],
+        en: [
+          { label: '01 · NuBiome Pack', file: 'nubiome-pack.png', dl: 'nubiome-01-pack.png', original: true, shared: true },
+          { label: '02 · Pineapple', file: 'nubiome-pineapple.png', dl: 'nubiome-02-pineapple.png', original: true, shared: true },
+          { label: '03 · Three Ingredients', file: 'nubiome-s1.png', dl: 'nubiome-03-ingredients.png', original: true, shared: true },
+          { label: '04 · love your gut', file: 'nubiome-s2.png', dl: 'nubiome-04-love-your-gut.png', original: true, shared: true },
+          { label: '05 · Proven Results A', file: 'nubiome-s3.png', dl: 'nubiome-05-results-a.png', original: true, shared: true },
+          { label: '06 · Proven Results B', file: 'nubiome-s4.png', dl: 'nubiome-06-results-b.png', original: true, shared: true },
+          { label: '07 · Ingredients & Tech', file: 'nubiome-03-tech.png', dl: 'nubiome-en-07.png' },
+          { label: '08 · 4-Point Checklist', file: 'nubiome-04-checklist.png', dl: 'nubiome-en-08.png' },
+          { label: '09 · How to Use', file: 'nubiome-05-routine.png', dl: 'nubiome-en-09.png' },
+          { label: '10 · Tagline', file: 'nubiome-06-tagline.png', dl: 'nubiome-en-10.png' },
+          { label: '11 · 4 Key Benefits', file: 'nubiome-07-key4.png', dl: 'nubiome-en-11.png', big: true }
+        ]
+      }
+    };
 
     const FUTURESERUM = makeSix('futureserum', 'futureserum/', '퓨쳐세럼', 'Future Serum');
     FUTURESERUM.stickers.kr.push(
