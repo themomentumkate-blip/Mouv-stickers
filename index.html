@@ -435,6 +435,14 @@
       { label: '08 · Key Ingredients', file: 'collagen-08-ingredients-en.png', dl: 'collagen-en-08.png' }
     );
 
+    const LUMISPA = makeSix('lumispa', 'lumispa/', '루미스파', 'LumiSpa');
+    LUMISPA.stickers.kr.push(
+      { label: '08 · 하루 두 번', file: 'lumispa-08-twice.png', dl: 'lumispa-kr-08.png', kind: '08', big: true }
+    );
+    LUMISPA.stickers.en.push(
+      { label: '08 · Why Twice a Day', file: 'lumispa-08-twice.png', dl: 'lumispa-en-08.png', kind: '08', big: true }
+    );
+
     const FUTURESERUM = makeSix('futureserum', 'futureserum/', '퓨쳐세럼', 'Future Serum');
     FUTURESERUM.stickers.kr.push(
       { label: '08 · 14일 임상', file: 'futureserum-08-clinical.png', dl: 'futureserum-kr-08.png', big: true }
@@ -446,7 +454,7 @@
     const PRODUCTS = [
       PEARLS,
       MUD,
-      makeSix('lumispa', 'lumispa/', '루미스파', 'LumiSpa'),
+      LUMISPA,
       makeSix('wellspa', 'wellspa/', '웰스파', 'WellSpa'),
       COLLAGEN,
       NUBIOME,

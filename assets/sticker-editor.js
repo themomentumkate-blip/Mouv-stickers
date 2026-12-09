@@ -55,7 +55,16 @@
              sub: { size: 25, lh: 1.2, ls: 0.2, w: 400, fam: 'G', fam2: 'F', op: 0.58, mt: 12 },
              /* collagen 06 · "글로우 한잔" — soft rounded Hangul, no divider line */
              tagNeujoh: { size: 68, lh: 1.08, ls: 0, w: 400, fam: 'N' },
-             subSip: { size: 23, lh: 1.2, ls: 0.24, w: 400, fam: 'G', fam2: 'F', op: 0.62, mt: 8 } }
+             subSip: { size: 23, lh: 1.2, ls: 0.24, w: 400, fam: 'G', fam2: 'F', op: 0.62, mt: 8 } },
+      /* lumispa 08 · 하루 두 번 — header + stacked AM / PM blocks, 1080 square */
+      t08: { W: 1080, H: 1080, padX: 96, padY: 92,
+             head: { size: 56, lh: 1.18, ls: 0.005, w: 700, fam: 'G', fam2: 'F' }, headMB: 62,
+             am: { size: 23, lh: 1, ls: 0.1, w: 400, fam: 'G', op: 0.5 },
+             lb: { size: 23, lh: 1, ls: 0.12, w: 500, fam: 'F', op: 0.72 },
+             ebGap: 13, ebMB: 20,
+             lead: { size: 50, lh: 1.18, ls: 0.005, w: 700, fam: 'G', fam2: 'F' }, leadGap: 2,
+             body: { size: 38, lh: 1.3, ls: 0.005, w: 500, fam: 'G', fam2: 'F', op: 0.64 },
+             bodyMT: 16, bodyGap: 2, blockGap: 64 }
     },
     en: {
       W: 900, pad: 48,
@@ -79,11 +88,21 @@
              lines: { size: 44, lh: 1.44, ls: 0.004, w: 400, fam: 'G' } },
       t06: { tag: { size: 60, lh: 1.3, ls: 0, w: 400, fam: 'C' },
              ruleW: 56, ruleMT: 28,
-             sub: { size: 20, lh: 1.3, ls: 0.3, w: 400, fam: 'G', op: 0.58, mt: 20, upper: 1 } }
+             sub: { size: 20, lh: 1.3, ls: 0.3, w: 400, fam: 'G', op: 0.58, mt: 20, upper: 1 } },
+      /* lumispa 08 · why twice a day — Glacial headline, Caslon italic eyebrow */
+      t08: { W: 1080, H: 1080, padX: 96, padY: 92,
+             head: { size: 54, lh: 1.18, ls: -0.012, w: 700, fam: 'G' }, headMB: 66,
+             am: { size: 22, lh: 1, ls: 0.12, w: 400, fam: 'G', op: 0.5 },
+             lb: { size: 32, lh: 1, ls: 0.01, w: 400, fam: 'C', italic: 1, op: 0.78, lower: 1 },
+             ebGap: 16, ebMB: 22,
+             lead: { size: 48, lh: 1.2, ls: -0.008, w: 700, fam: 'G' }, leadGap: 2,
+             body: { size: 36, lh: 1.32, ls: 0.004, w: 400, fam: 'G', op: 0.6 },
+             bodyMT: 16, bodyGap: 2, blockGap: 64 }
     }
   };
 
-  var KINDS = { '01': 't01', '02': 't02', '03': 't03', '04': 't04', '05': 't05', '06': 't06', '07': 'big' };
+  var KINDS = { '01': 't01', '02': 't02', '03': 't03', '04': 't04', '05': 't05', '06': 't06', '07': 'big',
+                '08': 't08' };
 
   /* ───────────────────────────── measurement ──────────────────────────── */
   var scratch = document.createElement('canvas').getContext('2d');
@@ -391,6 +410,72 @@
         });
         y += r.h + (idx === rows.length - 1 ? 0 : B.rowMB);
       });
+
+    } else if (kind === '08') {
+      var B8 = S.t08, blocks8 = (data.blocks || []).slice(0, 2);
+      W = B8.W; H = B8.H;
+      var innerW8 = W - B8.padX * 2;
+      var headP = B8.head, amP = B8.am, lbP = B8.lb;
+      var leadP = B8.lead, bodyP = B8.body;
+
+      /* one size per role across both blocks, exactly like the PNG */
+      var hs8 = fit(transform(data.head || '', headP), headP, innerW8);
+      var ls8 = leadP.size, bs8 = bodyP.size;
+      blocks8.forEach(function (b) {
+        (b.lead || []).forEach(function (t) { ls8 = Math.min(ls8, fit(t, leadP, innerW8)); });
+        (b.body || []).forEach(function (t) { bs8 = Math.min(bs8, fit(t, bodyP, innerW8)); });
+      });
+
+      var headLH = lineBox(headP, hs8).h;
+      var amLH = lineBox(amP, amP.size).h, lbLH = lineBox(lbP, lbP.size).h;
+      var ebLH = Math.max(amLH, lbLH);
+      var leadLH = lineBox(leadP, ls8).h, bodyLH = lineBox(bodyP, bs8).h;
+
+      var blockH = function (b) {
+        var nl = (b.lead || []).length, nb = (b.body || []).length;
+        return ebLH + B8.ebMB
+          + (nl ? nl * leadLH + (nl - 1) * B8.leadGap : 0)
+          + (nb ? B8.bodyMT + nb * bodyLH + (nb - 1) * B8.bodyGap : 0);
+      };
+      var contentH = headLH + B8.headMB;
+      blocks8.forEach(function (b, i) {
+        contentH += (i ? B8.blockGap : 0) + blockH(b);
+      });
+
+      var y8 = (H - contentH) / 2;
+      textOps(ops, data.head || '', headP, hs8, B8.padX, y8, 'left', ink);
+      y8 += headLH + B8.headMB;
+
+      blocks8.forEach(function (b, bi) {
+        if (bi) y8 += B8.blockGap;
+        /* eyebrow: AM / PM in Glacial, the time of day beside it, one baseline */
+        var baseA = lineBox(amP, amP.size).base, baseL = lineBox(lbP, lbP.size).base;
+        var ebBase = y8 + Math.max(baseA, baseL);
+        var amT = transform(b.am || '', amP), lbT = transform(b.label || '', lbP);
+        ops.push({ type: 'text', text: amT, p: amP, size: amP.size, x: B8.padX, y: ebBase,
+                   align: 'left', ink: ink, op: amP.op });
+        var amW = textWidth(amT, amP, amP.size);
+        ops.push({ type: 'text', text: lbT, p: lbP, size: lbP.size, x: B8.padX + amW + B8.ebGap,
+                   y: ebBase, align: 'left', ink: ink, op: lbP.op });
+        y8 += ebLH + B8.ebMB;
+
+        (b.lead || []).forEach(function (t, i) {
+          var lb2 = lineBox(leadP, ls8);
+          if (i) y8 += B8.leadGap;
+          textOps(ops, t, leadP, ls8, B8.padX, y8, 'left', ink);
+          y8 += lb2.h;
+        });
+
+        if ((b.body || []).length) {
+          y8 += B8.bodyMT;
+          (b.body || []).forEach(function (t, i) {
+            var bl2 = lineBox(bodyP, bs8);
+            if (i) y8 += B8.bodyGap;
+            textOps(ops, t, bodyP, bs8, B8.padX, y8, 'left', ink);
+            y8 += bl2.h;
+          });
+        }
+      });
     }
     return { ops: ops, w: W, h: Math.round(H), kind: kind, lang: lang, mode: mode };
   }
@@ -472,7 +557,8 @@
     '04': { list: 'items', label: '체크리스트', en: 'Checklist line' },
     '05': { head: 'head', headLabel: '헤드', headEn: 'Heading', list: 'lines', label: '문구', en: 'Line' },
     '06': [{ k: 'tag', label: '한 줄 문구', en: 'Tagline', big: 1 }, { k: 'sub', label: '서브 문구', en: 'Sub line' }],
-    '07': { items: 4 }
+    '07': { items: 4 },
+    '08': { head: 'head', headLabel: '헤드', headEn: 'Heading', blocks: 2 }
   };
 
   var el = null, state = null;
@@ -527,6 +613,21 @@
       });
     } else {
       if (spec.head) h.push(row(en ? spec.headEn : spec.headLabel, d[spec.head] || '', spec.head));
+      if (spec.blocks) {
+        for (var bi = 0; bi < spec.blocks; bi++) {
+          var blk = d.blocks && d.blocks[bi] ? d.blocks[bi] : {};
+          h.push('<div class="ed-group"><div class="ed-group-t">' + (bi + 1) + '</div>' +
+            row('AM / PM', blk.am || '', 'blocks.' + bi + '.am') +
+            row(en ? 'Time of day' : '아침 / 저녁', blk.label || '', 'blocks.' + bi + '.label'));
+          (blk.lead || []).forEach(function (t, li) {
+            h.push(row((en ? 'Big line' : '큰 문구') + ' ' + (li + 1), t || '', 'blocks.' + bi + '.lead.' + li));
+          });
+          (blk.body || []).forEach(function (t, li) {
+            h.push(row((en ? 'Line' : '설명') + ' ' + (li + 1), t || '', 'blocks.' + bi + '.body.' + li));
+          });
+          h.push('</div>');
+        }
+      }
       if (spec.items) {
         for (var i = 0; i < spec.items; i++) {
           var it = d.items && d.items[i] ? d.items[i] : [];
@@ -651,7 +752,7 @@
 
   function fileName() {
     var kinds = { '01': 'title', '02': 'benefit', '03': 'tech', '04': 'checklist',
-                  '05': 'routine', '06': 'tagline', '07': 'key4' };
+                  '05': 'routine', '06': 'tagline', '07': 'key4', '08': 'twice' };
     return state.key + '-' + state.kind + '-' + kinds[state.kind] + '-' + state.lang +
       (state.mode === 'dark' ? '-dark' : '') + '.png';
   }

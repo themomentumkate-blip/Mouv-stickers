@@ -80,6 +80,33 @@ window.STICKER_COPY = [
       ]
      }
     ]
+   },
+   "08": {
+    "head": "하루 두 번, 루미를 쓰는 이유",
+    "blocks": [
+     {
+      "am": "AM",
+      "label": "아침",
+      "lead": [
+       "밤새 올라온 노폐물 · 각질",
+       "미세먼지 닦아내기"
+      ],
+      "body": [
+       "붓기 빼기 · 얼굴 순환",
+       "모공 딥 클렌징 + 탄력 케어"
+      ]
+     },
+     {
+      "am": "PM",
+      "label": "저녁",
+      "lead": [
+       "화장 찌꺼기 · 선크림 잔여물"
+      ],
+      "body": [
+       "모공 속까지 클렌징"
+      ]
+     }
+    ]
    }
   },
   "en": {
@@ -161,6 +188,33 @@ window.STICKER_COPY = [
        "makeup and dead skin lifted off",
        "no tight feeling after",
        "two minutes is enough"
+      ]
+     }
+    ]
+   },
+   "08": {
+    "head": "why twice a day",
+    "blocks": [
+     {
+      "am": "AM",
+      "label": "morning",
+      "lead": [
+       "overnight buildup · dead skin",
+       "fine dust wiped away"
+      ],
+      "body": [
+       "de-puffing · circulation",
+       "deep pore cleanse + firmness"
+      ]
+     },
+     {
+      "am": "PM",
+      "label": "night",
+      "lead": [
+       "makeup · sunscreen residue"
+      ],
+      "body": [
+       "cleanse deep into the pores"
       ]
      }
     ]
