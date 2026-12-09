@@ -36,7 +36,7 @@
          Hangul falls through to Freesentation on the same baseline */
       k: '',
       t01: { t1: { size: 112, lh: 1.05, ls: 0.005, w: 700, fam: 'G', fam2: 'F' },
-             t1serif: { size: 112, lh: 1.05, ls: -0.01, w: 700, fam: 'P', italic: 1 },
+             t1serif: { size: 112, lh: 1.05, ls: -0.01, w: 700, fam: 'P', fam2: 'F', italic: 1 },
              t2: { size: 30, lh: 1.15, ls: 0.2, w: 400, fam: 'G', fam2: 'F', op: 0.6, mt: 12, lower: 1 } },
       t02: { lines: { size: 62, lh: 1.24, ls: 0.005, w: 500, fam: 'G', fam2: 'F' } },
       t03: { head: { size: 26, lh: 1.15, ls: 0.14, w: 500, fam: 'G', fam2: 'F', op: 0.82 },
