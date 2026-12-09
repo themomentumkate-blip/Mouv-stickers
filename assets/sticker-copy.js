@@ -100,9 +100,10 @@ window.STICKER_COPY = [
       "am": "PM",
       "label": "저녁",
       "lead": [
-       "화장 찌꺼기 · 선크림 잔여물"
+       "메이크업 지우기"
       ],
       "body": [
+       "하루 종일 쌓인 피로 제거하기",
        "모공 속까지 클렌징"
       ]
      }
@@ -211,9 +212,10 @@ window.STICKER_COPY = [
       "am": "PM",
       "label": "night",
       "lead": [
-       "makeup · sunscreen residue"
+       "wipe off makeup"
       ],
       "body": [
+       "melting away the day's fatigue",
        "cleanse deep into the pores"
       ]
      }
