@@ -108,6 +108,32 @@ window.STICKER_COPY = [
       ]
      }
     ]
+   },
+   "09": {
+    "head": "루미 전용 클렌저를 써야 하는 이유",
+    "items": [
+     {
+      "t": "헤드와 피부를 잇는 전용 쿠션",
+      "d": [
+       "일반 클렌저처럼 헛돌거나 자극 주지 않고,",
+       "실리콘 헤드가 피부에 딱 밀착해 부드럽게 미끄러져요"
+      ]
+     },
+     {
+      "t": "모공 딥 클렌징 효과 극대화",
+      "d": [
+       "헤드의 미세 진동이 피부 결을 따라 제대로 전달돼,",
+       "모공 속 노폐물과 탄력 케어까지 끌어올려요"
+      ]
+     },
+     {
+      "t": "피부 타입별 5가지 맞춤 포뮬러",
+      "d": [
+       "건성·지성·민감·트러블 등 내 피부에 맞춰 골라 쓰고,",
+       "피부 장벽과 유수분 밸런스까지 지켜줘요"
+      ]
+     }
+    ]
    }
   },
   "en": {
@@ -217,6 +243,32 @@ window.STICKER_COPY = [
       "body": [
        "melting away the day's fatigue",
        "cleanse deep into the pores"
+      ]
+     }
+    ]
+   },
+   "09": {
+    "head": "why activating cleanser",
+    "items": [
+     {
+      "t": "cushions & grips the skin",
+      "d": [
+       "keeps the silicone head gliding smoothly",
+       "without tugging or slipping"
+      ]
+     },
+     {
+      "t": "unlocks full device power",
+      "d": [
+       "formulated to transfer every micropulse cleanly",
+       "for deeper pore care"
+      ]
+     },
+     {
+      "t": "tailored to your skin type",
+      "d": [
+       "five targeted formulas that cleanse deeply",
+       "while protecting your barrier"
       ]
      }
     ]

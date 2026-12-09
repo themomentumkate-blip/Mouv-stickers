@@ -56,6 +56,14 @@
              /* collagen 06 · "글로우 한잔" — soft rounded Hangul, no divider line */
              tagNeujoh: { size: 68, lh: 1.08, ls: 0, w: 400, fam: 'N' },
              subSip: { size: 23, lh: 1.2, ls: 0.24, w: 400, fam: 'G', fam2: 'F', op: 0.62, mt: 8 } },
+      /* lumispa 09 · 전용 클렌저 — head + rule + three numbered points, 1080 square */
+      t09: { W: 1080, H: 1080, padX: 90, padY: 80, ruleOp: 0.42,
+             head: { size: 48, lh: 1.18, ls: 0.005, w: 700, fam: 'G', fam2: 'F' },
+             headPB: 18, headMB: 56,
+             itemGap: 24, itemMB: 52,
+             num: { size: 27, lh: 1, w: 400, fam: 'G', op: 0.38, top: 13 },
+             n: { size: 58, lh: 1.02, ls: 0.002, w: 700, fam: 'G', fam2: 'F' },
+             d: { size: 37, lh: 1.38, ls: 0.004, w: 500, fam: 'G', fam2: 'F', op: 0.62, mt: 13, gap: 1 } },
       /* lumispa 08 · 하루 두 번 — header + stacked AM / PM blocks, 1080 square */
       t08: { W: 1080, H: 1080, padX: 88, padY: 84,
              head: { size: 58, lh: 1.18, ls: 0.005, w: 700, fam: 'G', fam2: 'F' }, headMB: 66,
@@ -97,12 +105,20 @@
              ebGap: 16, ebMB: 22,
              lead: { size: 50, lh: 1.2, ls: -0.008, w: 700, fam: 'G' }, leadGap: 2,
              body: { size: 38, lh: 1.32, ls: 0.004, w: 400, fam: 'G', op: 0.6 },
-             bodyMT: 17, bodyGap: 2, blockGap: 70 }
+             bodyMT: 17, bodyGap: 2, blockGap: 70 },
+      /* lumispa 09 · activating cleanser — Caslon italic head + three points */
+      t09: { W: 1080, H: 1080, padX: 90, padY: 80, ruleOp: 0.42,
+             head: { size: 49, lh: 1.2, ls: 0.005, w: 400, fam: 'C', italic: 1, op: 0.92, lower: 1 },
+             headPB: 18, headMB: 56,
+             itemGap: 24, itemMB: 52,
+             num: { size: 27, lh: 1, w: 400, fam: 'G', op: 0.38, top: 13 },
+             n: { size: 58, lh: 1.03, ls: -0.008, w: 700, fam: 'G' },
+             d: { size: 36, lh: 1.36, ls: 0.002, w: 400, fam: 'G', op: 0.6, mt: 14, gap: 1 } }
     }
   };
 
   var KINDS = { '01': 't01', '02': 't02', '03': 't03', '04': 't04', '05': 't05', '06': 't06', '07': 'big',
-                '08': 't08' };
+                '08': 't08', '09': 't09' };
 
   /* ───────────────────────────── measurement ──────────────────────────── */
   var scratch = document.createElement('canvas').getContext('2d');
@@ -411,6 +427,64 @@
         y += r.h + (idx === rows.length - 1 ? 0 : B.rowMB);
       });
 
+    } else if (kind === '09') {
+      /* lumispa 09 · head + hairline + three numbered points on the 1080 square.
+         Each point's copy is stored as title + its two lines, so the canvas
+         breaks exactly where the PNG does; long lines shrink like the PNG. */
+      var B9 = S.t09, items9 = (data.items || []).slice(0, 3);
+      W = B9.W; H = B9.H;
+      var innerW9 = W - B9.padX * 2;
+      var rule9 = mode === 'dark' ? 'rgba(0,0,0,' + B9.ruleOp + ')' : 'rgba(255,255,255,' + B9.ruleOp + ')';
+      var numP = B9.num, nP = B9.n, dP = B9.d, headP9 = B9.head;
+
+      /* the number column is as wide as the widest of 01 / 02 / 03 */
+      var numW9 = 0;
+      for (i = 1; i <= items9.length; i++) {
+        numW9 = Math.max(numW9, textWidth(('0' + i).slice(-2), numP, numP.size));
+      }
+      var colW9 = innerW9 - numW9 - B9.itemGap;
+
+      /* one size per role across the three rows, as in the static PNG */
+      var ns9 = nP.size, ds9 = dP.size;
+      items9.forEach(function (it) {
+        ns9 = Math.min(ns9, fit(it.t || '', nP, colW9));
+        (it.d || []).forEach(function (t) { ds9 = Math.min(ds9, fit(t, dP, colW9)); });
+      });
+      var hs9 = fit(transform(data.head || '', headP9), headP9, innerW9);
+
+      var headLH9 = lineBox(headP9, hs9).h;
+      var nLH9 = lineBox(nP, ns9).h, dLH9 = lineBox(dP, ds9).h;
+      var bodyH9 = function (it) {
+        var nb = (it.d || []).length;
+        return nb ? nb * dLH9 + (nb - 1) * dP.gap : 0;
+      };
+      var rowH9 = function (it) { return nLH9 + (bodyH9(it) ? dP.mt + bodyH9(it) : 0); };
+      var contentH9 = headLH9 + B9.headPB + 1 + B9.headMB;
+      items9.forEach(function (it, i) { contentH9 += (i ? B9.itemMB : 0) + rowH9(it); });
+
+      var y9 = Math.max(B9.padY, (H - contentH9) / 2);
+      textOps(ops, data.head || '', headP9, hs9, B9.padX, y9, 'left', ink);
+      y9 += headLH9 + B9.headPB;
+      ops.push({ type: 'rect', x: B9.padX, y: y9, w: innerW9, h: 1, fill: rule9 });
+      y9 += 1 + B9.headMB;
+
+      items9.forEach(function (it, idx) {
+        if (idx) y9 += B9.itemMB;
+        var tx = B9.padX + numW9 + B9.itemGap;
+        /* number: its own box starts at the left padding, 13px down, like CSS */
+        ops.push({ type: 'text', text: ('0' + (idx + 1)).slice(-2), p: numP, size: numP.size,
+                   x: B9.padX, y: y9 + numP.top + lineBox(numP, numP.size).base,
+                   align: 'left', ink: ink, op: numP.op });
+        textOps(ops, it.t || '', nP, ns9, tx, y9, 'left', ink);
+        var dy9 = y9 + nLH9 + dP.mt;
+        (it.d || []).forEach(function (t, li) {
+          if (li) dy9 += dP.gap;
+          textOps(ops, t, dP, ds9, tx, dy9, 'left', ink);
+          dy9 += dLH9;
+        });
+        y9 += rowH9(it);
+      });
+
     } else if (kind === '08') {
       var B8 = S.t08, blocks8 = (data.blocks || []).slice(0, 2);
       W = B8.W; H = B8.H;
@@ -558,7 +632,8 @@
     '05': { head: 'head', headLabel: '헤드', headEn: 'Heading', list: 'lines', label: '문구', en: 'Line' },
     '06': [{ k: 'tag', label: '한 줄 문구', en: 'Tagline', big: 1 }, { k: 'sub', label: '서브 문구', en: 'Sub line' }],
     '07': { items: 4 },
-    '08': { head: 'head', headLabel: '헤드', headEn: 'Heading', blocks: 2 }
+    '08': { head: 'head', headLabel: '헤드', headEn: 'Heading', blocks: 2 },
+    '09': { head: 'head', headLabel: '헤드', headEn: 'Heading', items: 3 }
   };
 
   var el = null, state = null;
@@ -631,7 +706,7 @@
       if (spec.items) {
         for (var i = 0; i < spec.items; i++) {
           var it = d.items && d.items[i] ? d.items[i] : [];
-          if (kind === '07') {
+          if (kind === '07' || kind === '09') {
             h.push('<div class="ed-group"><div class="ed-group-t">' + (i + 1) + '</div>' +
               row(en ? 'Title' : '제목', it.t || '', 'items.' + i + '.t') +
               row(en ? 'Line 1' : '설명 1', (it.d && it.d[0]) || '', 'items.' + i + '.d.0') +
@@ -752,7 +827,7 @@
 
   function fileName() {
     var kinds = { '01': 'title', '02': 'benefit', '03': 'tech', '04': 'checklist',
-                  '05': 'routine', '06': 'tagline', '07': 'key4', '08': 'twice' };
+                  '05': 'routine', '06': 'tagline', '07': 'key4', '08': 'twice', '09': 'cleanser' };
     return state.key + '-' + state.kind + '-' + kinds[state.kind] + '-' + state.lang +
       (state.mode === 'dark' ? '-dark' : '') + '.png';
   }
