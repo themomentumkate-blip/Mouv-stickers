@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>MOUV. · 구슬이 스티커 모음</title>
+<title>MOUV. · 스티커 아카이브</title>
+<meta name="description" content="MOUV. STICKER ARCHIVE — 뉴스킨 제품별 투명 PNG 스티커. 인스타 스토리에 그대로 붙여 쓰세요.">
 <style>
   :root {
     --bg: #26201e;
@@ -15,6 +16,8 @@
     --btn-ink: #26201e;
     --dl-text: #dcbcae;
     --dl-border: rgba(220, 188, 174, 0.4);
+    --chip: rgba(220, 188, 174, 0.10);
+    --chip-border: rgba(220, 188, 174, 0.22);
   }
   body.light-mode {
     --bg: #f6f2ee;
@@ -26,40 +29,36 @@
     --btn-ink: #ffffff;
     --dl-text: #6e5f54;
     --dl-border: rgba(139, 122, 108, 0.38);
+    --chip: rgba(139, 122, 108, 0.08);
+    --chip-border: rgba(139, 122, 108, 0.22);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     background: var(--bg);
     color: var(--cream);
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
-    padding: 26px 18px 60px;
+    padding: 26px 0 60px;
     max-width: 540px;
     margin: 0 auto;
     transition: background 0.25s ease, color 0.25s ease;
   }
-  header {
-    text-align: center;
-    margin-bottom: 22px;
-  }
+  header { text-align: center; margin-bottom: 18px; padding: 0 18px; }
   .brand {
-    font-size: 13px;
-    letter-spacing: 0.22em;
+    font-size: 12px;
+    letter-spacing: 0.24em;
     color: var(--pink);
     font-weight: 600;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
-  h1 {
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 12px;
-  }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .count { font-size: 12px; color: var(--muted); letter-spacing: 0.02em; margin-bottom: 14px; }
   .switches {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
   .mode-switch {
     display: inline-flex;
@@ -80,13 +79,45 @@
     border-radius: 999px;
     cursor: pointer;
     transition: all 0.2s ease;
+    font-family: inherit;
   }
-  .mode-btn.active {
+  .mode-btn.active { background: var(--pink); color: var(--btn-ink); }
+
+  .products {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 18px 12px;
+    margin-bottom: 6px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .products::-webkit-scrollbar { display: none; }
+  .pill {
+    appearance: none;
+    flex: 0 0 auto;
+    background: var(--chip);
+    border: 1px solid var(--chip-border);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding: 9px 15px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .pill.active {
     background: var(--pink);
+    border-color: var(--pink);
     color: var(--btn-ink);
   }
+
   .how {
     display: block;
+    margin: 0 18px 18px;
     background: rgba(220, 188, 174, 0.14);
     border: 1px solid rgba(220, 188, 174, 0.35);
     color: var(--cream);
@@ -96,10 +127,12 @@
     border-radius: 14px;
   }
   .how strong { color: var(--pink); }
+
   .grid {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    padding: 0 18px;
   }
   .card {
     background: var(--card);
@@ -109,12 +142,7 @@
     text-align: center;
     transition: background 0.25s ease, border-color 0.25s ease;
   }
-  .label {
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 12px;
-    letter-spacing: 0.04em;
-  }
+  .label { font-size: 12px; color: var(--muted); margin-bottom: 12px; letter-spacing: 0.04em; }
   .card img {
     max-width: 100%;
     height: auto;
@@ -123,30 +151,24 @@
     display: block;
     margin: 0 auto 14px;
   }
-  .actions {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+  .actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
   .copy-btn {
     appearance: none;
     background: var(--pink);
     color: var(--btn-ink);
     border: none;
+    font-family: inherit;
     font-size: 13px;
     font-weight: 600;
     padding: 8px 18px;
     border-radius: 999px;
     cursor: pointer;
   }
-  .copy-btn.copied {
-    background: #8fb896;
-    color: #1c241e;
-  }
+  .copy-btn.copied { background: #8fb896; color: #1c241e; }
   .dl-btn {
     appearance: none;
     background: transparent;
+    font-family: inherit;
     font-size: 12px;
     color: var(--dl-text);
     border: 1px solid var(--dl-border);
@@ -154,12 +176,14 @@
     border-radius: 999px;
     cursor: pointer;
   }
+  footer { text-align: center; font-size: 11px; color: var(--muted); margin-top: 34px; letter-spacing: 0.06em; padding: 0 18px; }
 </style>
 </head>
 <body>
   <header>
     <div class="brand">MOUV. STICKER ARCHIVE</div>
-    <h1 id="page-title">브론징 펄 · 구슬이 스티커 9종</h1>
+    <h1 id="page-title">구슬이 · 스티커 9종</h1>
+    <div class="count" id="page-count"></div>
     <div class="switches">
       <div class="mode-switch">
         <button class="mode-btn active" id="btn-lang-kr" onclick="setLang('kr')">KR</button>
@@ -170,70 +194,135 @@
         <button class="mode-btn" id="btn-light-bg" onclick="setMode('dark')">☀️ 흰색 배경용</button>
       </div>
     </div>
-    <div class="how" id="how-box">
-      <strong>📋 투명 복사</strong> → 인스타 스토리 <strong>Aa → 붙여넣기</strong><br>
-      또는 <strong>📥 사진첩 저장</strong> → <strong>'이미지 저장'</strong> 누르면 앨범에 저장돼요 ✨
-    </div>
   </header>
 
+  <nav class="products" id="product-bar"></nav>
+
+  <div class="how" id="how-box">
+    <strong>📋 투명 복사</strong> → 인스타 스토리 <strong>Aa → 붙여넣기</strong><br>
+    또는 <strong>📥 사진첩 저장</strong> → <strong>'이미지 저장'</strong> 누르면 앨범에 저장돼요 ✨
+  </div>
+
   <main class="grid" id="sticker-grid"></main>
+  <footer>MOUV. · keito</footer>
 
   <script>
-    const STICKERS_KR = [
-      { label: '01 · 타이틀 (구슬이)', file: 'pearls-01-title.png', dl: '구슬이-01-타이틀.png' },
-      { label: '02 · 5가지 컬러톤', file: 'pearls-02-5color-mix.png', dl: '구슬이-02-5컬러톤.png' },
-      { label: '03 · 쌀전분', file: 'pearls-03-rice-starch.png', dl: '구슬이-03-쌀전분.png' },
-      { label: '04 · 실크 파우더', file: 'pearls-04-silk-powder.png', dl: '구슬이-04-실크파우더.png' },
-      { label: '05 · 체크리스트 4종', file: 'pearls-05-checklist.png', dl: '구슬이-05-체크리스트.png' },
-      { label: '06 · 자연 유래 핵심 성분 3', file: 'pearls-06-ingredients.png', dl: '구슬이-06-핵심성분.png' },
-      { label: '07 · 사용 TIP', file: 'pearls-07-tip.png', dl: '구슬이-07-팁.png' },
-      { label: '08 · MADE IN ITALY', file: 'pearls-09-made-in-italy.png', dl: '구슬이-08-메이드인이태리.png' },
-      { label: '09 · 5가지 구슬 컬러', file: 'pearls-10-5shades.png', dl: '구슬이-09-5가지컬러.png' }
-    ];
+    const KR_LABELS = ['01 · 타이틀', '02 · 핵심 포인트', '03 · 핵심 성분·기술', '04 · 체크리스트', '05 · 사용 TIP', '06 · 한 줄 문구'];
+    const EN_LABELS = ['01 · Title', '02 · Key Benefit', '03 · Ingredients & Tech', '04 · 4-Point Checklist', '05 · How to Use', '06 · Tagline'];
+    const SLUGS = ['01-title', '02-benefit', '03-tech', '04-checklist', '05-routine', '06-tagline'];
 
-    const STICKERS_EN = [
-      { label: '01 · Title (Bronzing Pearls)', file: 'pearls-01-title.png', dl: 'pearls-en-01-title.png' },
-      { label: '02 · 5-Color Blend', file: 'pearls-02-5color-mix.png', dl: 'pearls-en-02-5color-blend.png' },
-      { label: '03 · Rice Starch', file: 'pearls-03-rice-starch.png', dl: 'pearls-en-03-rice-starch.png' },
-      { label: '04 · Silk Powder', file: 'pearls-04-silk-powder.png', dl: 'pearls-en-04-silk-powder.png' },
-      { label: '05 · 4-Point Checklist', file: 'pearls-05-checklist.png', dl: 'pearls-en-05-checklist.png' },
-      { label: '06 · 3 Key Ingredients', file: 'pearls-06-ingredients.png', dl: 'pearls-en-06-ingredients.png' },
-      { label: '07 · MADE IN ITALY', file: 'pearls-09-made-in-italy.png', dl: 'pearls-en-07-made-in-italy.png' },
-      { label: '08 · 5 Pearl Shades', file: 'pearls-10-5shades.png', dl: 'pearls-en-08-5shades.png' }
+    function makeSix(key, dir, kr, en) {
+      const build = (lang) => SLUGS.map((s, i) => ({
+        label: (lang === 'kr' ? KR_LABELS : EN_LABELS)[i],
+        file: `${key}-${s}.png`,
+        dl: `${key}-${lang}-${SLUGS[i].slice(0, 2)}.png`
+      }));
+      return { key, dir, kr, en, stickers: { kr: build('kr'), en: build('en') } };
+    }
+
+    const PEARLS = {
+      key: 'pearls', dir: '', kr: '구슬이', en: 'Bronzing Pearls',
+      stickers: {
+        kr: [
+          { label: '01 · 타이틀 (구슬이)', file: 'pearls-01-title.png', dl: '구슬이-01-타이틀.png' },
+          { label: '02 · 5가지 컬러톤', file: 'pearls-02-5color-mix.png', dl: '구슬이-02-5컬러톤.png' },
+          { label: '03 · 쌀전분', file: 'pearls-03-rice-starch.png', dl: '구슬이-03-쌀전분.png' },
+          { label: '04 · 실크 파우더', file: 'pearls-04-silk-powder.png', dl: '구슬이-04-실크파우더.png' },
+          { label: '05 · 체크리스트 4종', file: 'pearls-05-checklist.png', dl: '구슬이-05-체크리스트.png' },
+          { label: '06 · 자연 유래 핵심 성분 3', file: 'pearls-06-ingredients.png', dl: '구슬이-06-핵심성분.png' },
+          { label: '07 · 사용 TIP', file: 'pearls-07-tip.png', dl: '구슬이-07-팁.png' },
+          { label: '08 · MADE IN ITALY', file: 'pearls-09-made-in-italy.png', dl: '구슬이-08-메이드인이태리.png' },
+          { label: '09 · 5가지 구슬 컬러', file: 'pearls-10-5shades.png', dl: '구슬이-09-5가지컬러.png' }
+        ],
+        en: [
+          { label: '01 · Title (Bronzing Pearls)', file: 'pearls-01-title.png', dl: 'pearls-en-01-title.png' },
+          { label: '02 · 5-Color Blend', file: 'pearls-02-5color-mix.png', dl: 'pearls-en-02-5color-blend.png' },
+          { label: '03 · Rice Starch', file: 'pearls-03-rice-starch.png', dl: 'pearls-en-03-rice-starch.png' },
+          { label: '04 · Silk Powder', file: 'pearls-04-silk-powder.png', dl: 'pearls-en-04-silk-powder.png' },
+          { label: '05 · 4-Point Checklist', file: 'pearls-05-checklist.png', dl: 'pearls-en-05-checklist.png' },
+          { label: '06 · 3 Key Ingredients', file: 'pearls-06-ingredients.png', dl: 'pearls-en-06-ingredients.png' },
+          { label: '07 · MADE IN ITALY', file: 'pearls-09-made-in-italy.png', dl: 'pearls-en-07-made-in-italy.png' },
+          { label: '08 · 5 Pearl Shades', file: 'pearls-10-5shades.png', dl: 'pearls-en-08-5shades.png' }
+        ]
+      }
+    };
+
+    const PRODUCTS = [
+      PEARLS,
+      makeSix('lumispa', 'lumispa/', '루미스파', 'LumiSpa'),
+      makeSix('wellspa', 'wellspa/', '웰스파', 'WellSpa'),
+      makeSix('collagen', 'collagen/', '콜라겐', 'Collagen+'),
+      makeSix('nubiome', 'nubiome/', '뉴바이옴', 'Nu Biome'),
+      makeSix('msmart', 'msmart/', 'M-Smart', 'M-Smart'),
+      makeSix('meta', 'meta/', '메타', 'Meta'),
+      makeSix('retinol', 'retinol/', '레티놀', 'Retinol'),
+      makeSix('futureserum', 'futureserum/', '퓨쳐세럼', 'Future Serum'),
+      makeSix('linecorrector', 'linecorrector/', '라인코렉터', 'Line Corrector')
     ];
 
     let currentMode = 'white'; // 'white' = white text (for dark photos), 'dark' = dark text (for light photos)
     let currentLang = 'kr';
+    let currentProduct = 0;
+
+    try {
+      const savedP = localStorage.getItem('mouv_sticker_product');
+      const savedL = localStorage.getItem('mouv_sticker_lang');
+      const savedM = localStorage.getItem('mouv_sticker_mode');
+      if (savedP !== null && PRODUCTS[+savedP]) currentProduct = +savedP;
+      if (savedL === 'en' || savedL === 'kr') currentLang = savedL;
+      if (savedM === 'dark' || savedM === 'white') currentMode = savedM;
+    } catch (e) {}
+
+    const isEn = () => currentLang === 'en';
+    const prod = () => PRODUCTS[currentProduct];
+
+    function assetPrefix() {
+      const p = prod();
+      if (currentLang === 'en') return 'assets/' + p.dir + (currentMode === 'dark' ? 'en-dark/' : 'en/');
+      return 'assets/' + p.dir + (currentMode === 'dark' ? 'dark/' : '');
+    }
+
+    function totalStickers() {
+      return PRODUCTS.reduce((n, p) => n + p.stickers[currentLang].length, 0);
+    }
+
+    function renderProductBar() {
+      const bar = document.getElementById('product-bar');
+      bar.innerHTML = PRODUCTS.map((p, i) =>
+        `<button class="pill${i === currentProduct ? ' active' : ''}" onclick="selectProduct(${i})">${isEn() ? p.en : p.kr}</button>`
+      ).join('');
+      const active = bar.querySelector('.pill.active');
+      if (active) active.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
 
     function updateHeaderText() {
-      const isEn = currentLang === 'en';
-      document.getElementById('page-title').textContent = isEn
-        ? 'Bronzing Pearls · 8 Stickers'
-        : '브론징 펄 · 구슬이 스티커 9종';
-      document.getElementById('btn-dark-bg').textContent = isEn ? '🌙 For Dark BG' : '🌙 어두운 배경용';
-      document.getElementById('btn-light-bg').textContent = isEn ? '☀️ For Light BG' : '☀️ 흰색 배경용';
-      document.getElementById('how-box').innerHTML = isEn
+      const p = prod();
+      document.getElementById('page-title').textContent = isEn()
+        ? `${p.en} · ${p.stickers.en.length} Stickers`
+        : `${p.kr} · 스티커 ${p.stickers.kr.length}종`;
+      document.getElementById('page-count').textContent = isEn()
+        ? `${PRODUCTS.length} products · ${totalStickers()} stickers`
+        : `${PRODUCTS.length}개 제품 · ${totalStickers()}종 스티커`;
+      document.getElementById('btn-dark-bg').textContent = isEn() ? '🌙 For Dark BG' : '🌙 어두운 배경용';
+      document.getElementById('btn-light-bg').textContent = isEn() ? '☀️ For Light BG' : '☀️ 흰색 배경용';
+      document.getElementById('how-box').innerHTML = isEn()
         ? '<strong>📋 Copy Transparent</strong> → IG Story <strong>Aa → Paste</strong><br>Or <strong>📥 Save to Photos</strong> → tap <strong>Save Image</strong> ✨'
         : "<strong>📋 투명 복사</strong> → 인스타 스토리 <strong>Aa → 붙여넣기</strong><br>또는 <strong>📥 사진첩 저장</strong> → <strong>'이미지 저장'</strong> 누르면 앨범에 저장돼요 ✨";
+      if (isEn()) document.title = `MOUV. STICKER ARCHIVE · ${p.en}`;
+      else document.title = `MOUV. STICKER ARCHIVE · ${p.kr}`;
     }
 
     function renderGrid() {
       const grid = document.getElementById('sticker-grid');
-      const isEn = currentLang === 'en';
-      const list = isEn ? STICKERS_EN : STICKERS_KR;
-      let prefix = 'assets/';
-      if (isEn) {
-        prefix = currentMode === 'dark' ? 'assets/en-dark/' : 'assets/en/';
-      } else {
-        prefix = currentMode === 'dark' ? 'assets/dark/' : 'assets/';
-      }
-      const dlPrefix = currentMode === 'dark' ? (isEn ? 'dark-' : '다크글씨-') : '';
-      const copyLabel = isEn ? '📋 Copy Transparent' : '📋 투명 복사';
-      const saveLabel = isEn ? '📥 Save to Photos' : '📥 사진첩 저장';
+      const list = prod().stickers[currentLang];
+      const prefix = assetPrefix();
+      const dlPrefix = currentMode === 'dark' ? (isEn() ? 'dark-' : '다크글씨-') : '';
+      const copyLabel = isEn() ? '📋 Copy Transparent' : '📋 투명 복사';
+      const saveLabel = isEn() ? '📥 Save to Photos' : '📥 사진첩 저장';
       grid.innerHTML = list.map((s) => `
         <div class="card">
           <div class="label">${s.label}</div>
-          <img src="${prefix}${s.file}" alt="${s.label}">
+          <img src="${prefix}${s.file}" alt="${s.label}" loading="lazy">
           <div class="actions">
             <button class="copy-btn" onclick="copyPng(this, '${prefix}${s.file}')">${copyLabel}</button>
             <button class="dl-btn" onclick="saveToPhotos('${prefix}${s.file}', '${dlPrefix}${s.dl}')">${saveLabel}</button>
@@ -242,38 +331,50 @@
       `).join('');
     }
 
-    function setLang(lang) {
-      currentLang = lang;
-      document.getElementById('btn-lang-kr').classList.toggle('active', lang === 'kr');
-      document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
-      updateHeaderText();
-      renderGrid();
+    function persist() {
+      try {
+        localStorage.setItem('mouv_sticker_product', String(currentProduct));
+        localStorage.setItem('mouv_sticker_lang', currentLang);
+        localStorage.setItem('mouv_sticker_mode', currentMode);
+      } catch (e) {}
     }
 
-    function setMode(mode) {
-      currentMode = mode;
-      document.body.classList.toggle('light-mode', mode === 'dark');
-      document.getElementById('btn-dark-bg').classList.toggle('active', mode === 'white');
-      document.getElementById('btn-light-bg').classList.toggle('active', mode === 'dark');
+    function renderAll() {
+      document.body.classList.toggle('light-mode', currentMode === 'dark');
+      document.getElementById('btn-lang-kr').classList.toggle('active', currentLang === 'kr');
+      document.getElementById('btn-lang-en').classList.toggle('active', currentLang === 'en');
+      document.getElementById('btn-dark-bg').classList.toggle('active', currentMode === 'white');
+      document.getElementById('btn-light-bg').classList.toggle('active', currentMode === 'dark');
+      updateHeaderText();
+      renderProductBar();
       renderGrid();
+      persist();
     }
+
+    function selectProduct(i) {
+      currentProduct = i;
+      renderAll();
+      history.replaceState(null, '', '#' + PRODUCTS[i].key);
+    }
+
+    function setLang(lang) { currentLang = lang; renderAll(); }
+    function setMode(mode) { currentMode = mode; renderAll(); }
 
     async function copyPng(btn, url) {
       const orig = btn.textContent;
-      const isEn = currentLang === 'en';
       try {
         const item = new ClipboardItem({
           'image/png': fetch(url).then(r => r.blob())
         });
         await navigator.clipboard.write([item]);
-        btn.textContent = isEn ? '✓ Copied! Paste in Story' : '✓ 복사 완료! 스토리에 붙여넣기';
+        btn.textContent = isEn() ? '✓ Copied! Paste in Story' : '✓ 복사 완료! 스토리에 붙여넣기';
         btn.classList.add('copied');
         setTimeout(() => {
           btn.textContent = orig;
           btn.classList.remove('copied');
         }, 2200);
       } catch (e) {
-        btn.textContent = isEn ? '📥 Tap Save to Photos' : '📥 사진첩 저장을 눌러주세요';
+        btn.textContent = isEn() ? '📥 Tap Save to Photos' : '📥 사진첩 저장을 눌러주세요';
         setTimeout(() => { btn.textContent = orig; }, 2200);
       }
     }
@@ -297,7 +398,12 @@
       a.remove();
     }
 
-    renderGrid();
+    // deep link: #lumispa
+    const hashKey = (location.hash || '').replace('#', '');
+    const hashIdx = PRODUCTS.findIndex(p => p.key === hashKey);
+    if (hashIdx >= 0) currentProduct = hashIdx;
+
+    renderAll();
   </script>
 </body>
 </html>
