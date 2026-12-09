@@ -153,6 +153,7 @@
     display: block;
     margin: 0 auto 14px;
   }
+  .card.big img { max-height: none; width: 100%; }
   .card.original img { max-height: none; width: 100%; border-radius: 14px; }
   body.light-mode .card.original img { background: #241e1b; }
   .note {
@@ -221,15 +222,16 @@
   <footer>MOUV. · keito</footer>
 
   <script>
-    const KR_LABELS = ['01 · 타이틀', '02 · 핵심 포인트', '03 · 핵심 성분·기술', '04 · 체크리스트', '05 · 사용 TIP', '06 · 한 줄 문구'];
-    const EN_LABELS = ['01 · Title', '02 · Key Benefit', '03 · Ingredients & Tech', '04 · 4-Point Checklist', '05 · How to Use', '06 · Tagline'];
-    const SLUGS = ['01-title', '02-benefit', '03-tech', '04-checklist', '05-routine', '06-tagline'];
+    const KR_LABELS = ['01 · 타이틀', '02 · 핵심 포인트', '03 · 핵심 성분·기술', '04 · 체크리스트', '05 · 사용 TIP', '06 · 한 줄 문구', '07 · 핵심 4가지'];
+    const EN_LABELS = ['01 · Title', '02 · Key Benefit', '03 · Ingredients & Tech', '04 · 4-Point Checklist', '05 · How to Use', '06 · Tagline', '07 · 4 Key Benefits'];
+    const SLUGS = ['01-title', '02-benefit', '03-tech', '04-checklist', '05-routine', '06-tagline', '07-key4'];
 
     function makeSix(key, dir, kr, en) {
       const build = (lang) => SLUGS.map((s, i) => ({
         label: (lang === 'kr' ? KR_LABELS : EN_LABELS)[i],
         file: `${key}-${s}.png`,
-        dl: `${key}-${lang}-${SLUGS[i].slice(0, 2)}.png`
+        dl: `${key}-${lang}-${SLUGS[i].slice(0, 2)}.png`,
+        big: SLUGS[i] === '07-key4'
       }));
       return { key, dir, kr, en, stickers: { kr: build('kr'), en: build('en') } };
     }
@@ -293,20 +295,20 @@
 
     const NUBIOME = makeSix('nubiome', 'nubiome/', '뉴바이옴', 'Nu Biome');
     NUBIOME.stickers.kr.push(
-      { label: '07 · 뉴바이옴 무배경', file: 'nubiome-pack.png', dl: '뉴바이옴-07-무배경.png', original: true, shared: true },
-      { label: '08 · 파인애플', file: 'nubiome-pineapple.png', dl: '뉴바이옴-08-파인애플.png', original: true, shared: true },
-      { label: '09 · 성분 3가지', file: 'nubiome-s1.png', dl: '뉴바이옴-09-성분3가지.png', original: true, shared: true },
-      { label: '10 · love your gut', file: 'nubiome-s2.png', dl: '뉴바이옴-10-love-your-gut.png', original: true, shared: true },
-      { label: '11 · Proven Results A', file: 'nubiome-s3.png', dl: '뉴바이옴-11-결과-A.png', original: true, shared: true },
-      { label: '12 · Proven Results B', file: 'nubiome-s4.png', dl: '뉴바이옴-12-결과-B.png', original: true, shared: true }
+      { label: '08 · 뉴바이옴 무배경', file: 'nubiome-pack.png', dl: '뉴바이옴-08-무배경.png', original: true, shared: true },
+      { label: '09 · 파인애플', file: 'nubiome-pineapple.png', dl: '뉴바이옴-09-파인애플.png', original: true, shared: true },
+      { label: '10 · 성분 3가지', file: 'nubiome-s1.png', dl: '뉴바이옴-10-성분3가지.png', original: true, shared: true },
+      { label: '11 · love your gut', file: 'nubiome-s2.png', dl: '뉴바이옴-11-love-your-gut.png', original: true, shared: true },
+      { label: '12 · Proven Results A', file: 'nubiome-s3.png', dl: '뉴바이옴-12-결과-A.png', original: true, shared: true },
+      { label: '13 · Proven Results B', file: 'nubiome-s4.png', dl: '뉴바이옴-13-결과-B.png', original: true, shared: true }
     );
     NUBIOME.stickers.en.push(
-      { label: '07 · NuBiome Pack', file: 'nubiome-pack.png', dl: 'nubiome-07-pack.png', original: true, shared: true },
-      { label: '08 · Pineapple', file: 'nubiome-pineapple.png', dl: 'nubiome-08-pineapple.png', original: true, shared: true },
-      { label: '09 · Three Ingredients', file: 'nubiome-s1.png', dl: 'nubiome-09-ingredients.png', original: true, shared: true },
-      { label: '10 · love your gut', file: 'nubiome-s2.png', dl: 'nubiome-10-love-your-gut.png', original: true, shared: true },
-      { label: '11 · Proven Results A', file: 'nubiome-s3.png', dl: 'nubiome-11-results-a.png', original: true, shared: true },
-      { label: '12 · Proven Results B', file: 'nubiome-s4.png', dl: 'nubiome-12-results-b.png', original: true, shared: true }
+      { label: '08 · NuBiome Pack', file: 'nubiome-pack.png', dl: 'nubiome-08-pack.png', original: true, shared: true },
+      { label: '09 · Pineapple', file: 'nubiome-pineapple.png', dl: 'nubiome-09-pineapple.png', original: true, shared: true },
+      { label: '10 · Three Ingredients', file: 'nubiome-s1.png', dl: 'nubiome-10-ingredients.png', original: true, shared: true },
+      { label: '11 · love your gut', file: 'nubiome-s2.png', dl: 'nubiome-11-love-your-gut.png', original: true, shared: true },
+      { label: '12 · Proven Results A', file: 'nubiome-s3.png', dl: 'nubiome-12-results-a.png', original: true, shared: true },
+      { label: '13 · Proven Results B', file: 'nubiome-s4.png', dl: 'nubiome-13-results-b.png', original: true, shared: true }
     );
 
     const PRODUCTS = [
@@ -392,7 +394,7 @@
         const src = s.shared ? 'assets/' + prod().dir + s.file : prefix + s.file;
         const dlName = (s.shared || !dlPrefix) ? s.dl : dlPrefix + s.dl;
         return `
-        <div class="card${(prod().same || s.original) ? ' original' : ''}">
+        <div class="card${(prod().same || s.original) ? ' original' : ''}${s.big ? ' big' : ''}">
           <div class="label">${s.label}</div>
           <img src="${src}" alt="${s.label}" loading="lazy">
           <div class="actions">
