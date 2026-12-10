@@ -56,7 +56,7 @@
              /* collagen 06 · "글로우 한잔" — soft rounded Hangul, no divider line */
              tagNeujoh: { size: 68, lh: 1.08, ls: 0, w: 400, fam: 'N' },
              subSip: { size: 23, lh: 1.2, ls: 0.24, w: 400, fam: 'G', fam2: 'F', op: 0.62, mt: 8 } },
-      /* lumispa 09 · 전용 클렌저 — head + rule + three numbered points, 1080 square */
+      /* lumispa 09 · 전용 클렌저 — head + rule + three points (KR: no numbers), 1080 square */
       t09: { W: 1080, H: 1080, padX: 90, padY: 80, ruleOp: 0.42,
              head: { size: 48, lh: 1.18, ls: 0.005, w: 700, fam: 'G', fam2: 'F' },
              headPB: 18, headMB: 56,
@@ -439,7 +439,7 @@
       });
 
     } else if (kind === '09') {
-      /* lumispa 09 · head + hairline + three numbered points on the 1080 square.
+      /* lumispa 09 · head + hairline + three points on the 1080 square.
          Each point's copy is stored as title + its two lines, so the canvas
          breaks exactly where the PNG does; long lines shrink like the PNG. */
       var B9 = S.t09, items9 = (data.items || []).slice(0, 3);
@@ -448,12 +448,19 @@
       var rule9 = mode === 'dark' ? 'rgba(0,0,0,' + B9.ruleOp + ')' : 'rgba(255,255,255,' + B9.ruleOp + ')';
       var numP = B9.num, nP = B9.n, dP = B9.d, headP9 = B9.head;
 
-      /* the number column is as wide as the widest of 01 / 02 / 03 */
+      /* the number column is as wide as the widest of 01 / 02 / 03 —
+         Korean 09 cards drop those numbers (Kate, 2026-12-10), the way the
+         Korean 03 cards did: the points sit flush left at the padding and use
+         the whole width. English keeps its number column. */
+      var noNum9 = (lang === 'kr');
       var numW9 = 0;
-      for (i = 1; i <= items9.length; i++) {
-        numW9 = Math.max(numW9, textWidth(('0' + i).slice(-2), numP, numP.size));
+      if (!noNum9) {
+        for (i = 1; i <= items9.length; i++) {
+          numW9 = Math.max(numW9, textWidth(('0' + i).slice(-2), numP, numP.size));
+        }
       }
-      var colW9 = innerW9 - numW9 - B9.itemGap;
+      var numCol9 = noNum9 ? 0 : numW9 + B9.itemGap;
+      var colW9 = innerW9 - numCol9;
 
       /* one size per role across the three rows, as in the static PNG */
       var ns9 = nP.size, ds9 = dP.size;
@@ -481,11 +488,13 @@
 
       items9.forEach(function (it, idx) {
         if (idx) y9 += B9.itemMB;
-        var tx = B9.padX + numW9 + B9.itemGap;
+        var tx = B9.padX + numCol9;
         /* number: its own box starts at the left padding, 13px down, like CSS */
-        ops.push({ type: 'text', text: ('0' + (idx + 1)).slice(-2), p: numP, size: numP.size,
-                   x: B9.padX, y: y9 + numP.top + lineBox(numP, numP.size).base,
-                   align: 'left', ink: ink, op: numP.op });
+        if (!noNum9) {
+          ops.push({ type: 'text', text: ('0' + (idx + 1)).slice(-2), p: numP, size: numP.size,
+                     x: B9.padX, y: y9 + numP.top + lineBox(numP, numP.size).base,
+                     align: 'left', ink: ink, op: numP.op });
+        }
         textOps(ops, it.t || '', nP, ns9, tx, y9, 'left', ink);
         var dy9 = y9 + nLH9 + dP.mt;
         (it.d || []).forEach(function (t, li) {
