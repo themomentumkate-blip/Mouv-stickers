@@ -4,8 +4,8 @@ window.STICKER_COPY = [
   "key": "lumispa",
   "kr": {
    "01": {
-    "l1": "아침 저녁 2분씩",
-    "l2": "daily routine"
+    "l1": "아침, 저녁 2분씩",
+    "l2": "daily glow routine"
    },
    "02": {
     "lines": [
