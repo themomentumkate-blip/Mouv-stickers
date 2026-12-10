@@ -294,12 +294,17 @@
     } else if (kind === '03') {
       var p3 = S.t03;
       W = S.W; innerW = W - pad * 2;
-      var colW = innerW - p3.num.minw - p3.itemGap;      /* 804 - 38 - 22 = 744 */
+      /* Korean 03 cards drop the leading 01 / 02 / 03 numbers (Kate, 2026-12-10):
+         the points sit flush left at the 48px padding and use the whole width,
+         exactly like the static PNGs. English keeps its number column. */
+      var noNum3 = (lang === 'kr');
+      var numCol3 = noNum3 ? 0 : (p3.num.minw + p3.itemGap);   /* 0 · 38 + 22 */
+      var colW = innerW - numCol3;                           /* 804 · 744 */
       var items = (data.items || []).slice(0, 4);
       var hs = items.length ? Math.min.apply(null, items.map(function (it) { return fit(it[0], p3.n, colW); })) : p3.n.size;
       y = pad;
-      /* head + rule — Korean 03 cards have no header row and no rule
-         (Kate, 2026-12-10): the three numbered points stand alone */
+      /* head + rule — Korean 03 cards have no header row, no rule and no
+         leading numbers (Kate, 2026-12-10): the points stand alone */
       if (data.head && !(kind === '03' && lang === 'kr')) {
         var hsHead = fit(transform(data.head, p3.head), p3.head, innerW);
         var bh = measureBlock(data.head, p3.head, hsHead, innerW);
@@ -311,15 +316,20 @@
       items.forEach(function (it, idx) {
         var nb = measureBlock(it[0], p3.n, hs, colW);
         var db = measureBlock(it[1], p3.d, p3.d.size, colW);
-        var nlb = lineBox(p3.n, hs), nlb2 = lineBox(p3.num, p3.num.size);
-        var base = Math.max(nlb.base, nlb2.base);
-        var rowH = Math.max(base - nlb.base + nb.h, base - nlb2.base + nlb2.h) + p3.d.mt + db.h;
-        var txtTop = y + base - nlb.base;
-        /* number: right-aligned inside its 38px column, baseline on the title */
-        ops.push({ type: 'text', text: String(idx + 1).padStart(2, '0'), p: p3.num, size: p3.num.size,
-                   x: pad + p3.num.minw, y: y + base, align: 'right', ink: ink, op: p3.num.op });
-        blockOps(ops, nb, p3.n, pad + p3.num.minw + p3.itemGap, txtTop, 'left', ink);
-        blockOps(ops, db, p3.d, pad + p3.num.minw + p3.itemGap, y + base - nlb.base + nb.h + p3.d.mt, 'left', ink);
+        var nlb = lineBox(p3.n, hs);
+        var base = nlb.base, rowH = nb.h + p3.d.mt + db.h, txtTop = y;
+        if (!noNum3) {
+          var nlb2 = lineBox(p3.num, p3.num.size);
+          base = Math.max(nlb.base, nlb2.base);
+          rowH = Math.max(base - nlb.base + nb.h, base - nlb2.base + nlb2.h) + p3.d.mt + db.h;
+          txtTop = y + base - nlb.base;
+          /* number: right-aligned inside its own column, baseline on the title */
+          ops.push({ type: 'text', text: String(idx + 1).padStart(2, '0'), p: p3.num, size: p3.num.size,
+                     x: pad + p3.num.minw, y: y + base, align: 'right', ink: ink, op: p3.num.op });
+        }
+        var tx3 = pad + numCol3;
+        blockOps(ops, nb, p3.n, tx3, txtTop, 'left', ink);
+        blockOps(ops, db, p3.d, tx3, txtTop + nb.h + p3.d.mt, 'left', ink);
         y += rowH + (idx === items.length - 1 ? 0 : p3.itemMB);
       });
       H = y + pad;
