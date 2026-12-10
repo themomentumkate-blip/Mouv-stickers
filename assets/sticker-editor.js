@@ -298,8 +298,9 @@
       var items = (data.items || []).slice(0, 4);
       var hs = items.length ? Math.min.apply(null, items.map(function (it) { return fit(it[0], p3.n, colW); })) : p3.n.size;
       y = pad;
-      /* head + rule */
-      if (data.head) {
+      /* head + rule — Korean 03 cards have no header row and no rule
+         (Kate, 2026-12-10): the three numbered points stand alone */
+      if (data.head && !(kind === '03' && lang === 'kr')) {
         var hsHead = fit(transform(data.head, p3.head), p3.head, innerW);
         var bh = measureBlock(data.head, p3.head, hsHead, innerW);
         blockOps(ops, bh, p3.head, pad, y, 'left', ink);
@@ -687,7 +688,8 @@
         h.push(row(en ? f.en : f.label, d[f.k] || '', f.k));
       });
     } else {
-      if (spec.head) h.push(row(en ? spec.headEn : spec.headLabel, d[spec.head] || '', spec.head));
+      if (spec.head && !(kind === '03' && state.lang === 'kr'))
+        h.push(row(en ? spec.headEn : spec.headLabel, d[spec.head] || '', spec.head));
       if (spec.blocks) {
         for (var bi = 0; bi < spec.blocks; bi++) {
           var blk = d.blocks && d.blocks[bi] ? d.blocks[bi] : {};
