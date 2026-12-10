@@ -319,14 +319,14 @@
   <main class="grid" id="sticker-grid"></main>
   <footer>MOUV. · keito</footer>
 
-  <script src="assets/sticker-copy.js?v=20261210e"></script>
-  <script src="assets/sticker-editor.js?v=20261210e"></script>
+  <script src="assets/sticker-copy.js?v=20261210f"></script>
+  <script src="assets/sticker-editor.js?v=20261210f"></script>
   <script>
     /* 이미지·스크립트 캐시 무효화 버전.
        PNG 문구나 sticker-copy.js를 고칠 때마다 이 값을 새 날짜로 올리면
        아이폰 Safari가 예전에 저장해 둔 파일 대신 새 파일을 받아옵니다.
        (아래 <script src> 두 곳의 ?v= 값도 같이 올려주세요) */
-    const ASSET_V = '20261210e';
+    const ASSET_V = '20261210f';
 
     const KR_LABELS = ['01 · 타이틀', '02 · 핵심 포인트', '03 · 핵심 포인트', '04 · 체크리스트', '05 · 사용 TIP', '06 · 한 줄 문구', '07 · 핵심 4가지'];
     const EN_LABELS = ['01 · Title', '02 · Key Benefit', '03 · Ingredients & Tech', '04 · 4-Point Checklist', '05 · How to Use', '06 · Tagline', '07 · 4 Key Benefits'];
@@ -444,11 +444,17 @@
     const LUMISPA = makeSix('lumispa', 'lumispa/', '루미스파', 'LumiSpa');
     LUMISPA.stickers.kr.push(
       { label: '08 · 하루 두 번', file: 'lumispa-08-twice.png', dl: 'lumispa-kr-08.png', kind: '08', big: true },
-      { label: '09 · 전용 클렌저', file: 'lumispa-09-cleanser.png', dl: 'lumispa-kr-09.png', kind: '09', big: true }
+      { label: '09 · 전용 클렌저', file: 'lumispa-09-cleanser.png', dl: 'lumispa-kr-09.png', kind: '09', big: true },
+      { label: '10 · GLOW TO SKIN', file: 'lumispa-10-glowskin.png', dl: 'lumispa-kr-10.png', big: true },
+      { label: '11 · lumispa daily glow', file: 'lumispa-11-dailyglow.png', dl: 'lumispa-kr-11.png', big: true },
+      { label: '12 · 7 skin benefits', file: 'lumispa-12-benefits.png', dl: 'lumispa-kr-12.png', big: true }
     );
     LUMISPA.stickers.en.push(
       { label: '08 · Why Twice a Day', file: 'lumispa-08-twice.png', dl: 'lumispa-en-08.png', kind: '08', big: true },
-      { label: '09 · Activating Cleanser', file: 'lumispa-09-cleanser.png', dl: 'lumispa-en-09.png', kind: '09', big: true }
+      { label: '09 · Activating Cleanser', file: 'lumispa-09-cleanser.png', dl: 'lumispa-en-09.png', kind: '09', big: true },
+      { label: '10 · GLOW TO SKIN', file: 'lumispa-10-glowskin.png', dl: 'lumispa-en-10.png', big: true },
+      { label: '11 · lumispa daily glow', file: 'lumispa-11-dailyglow.png', dl: 'lumispa-en-11.png', big: true },
+      { label: '12 · 7 Skin Benefits', file: 'lumispa-12-benefits.png', dl: 'lumispa-en-12.png', big: true }
     );
 
     const FUTURESERUM = makeSix('futureserum', 'futureserum/', '퓨쳐세럼', 'Future Serum');
