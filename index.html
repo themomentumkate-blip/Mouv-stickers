@@ -319,9 +319,15 @@
   <main class="grid" id="sticker-grid"></main>
   <footer>MOUV. · keito</footer>
 
-  <script src="assets/sticker-copy.js"></script>
-  <script src="assets/sticker-editor.js"></script>
+  <script src="assets/sticker-copy.js?v=20261210a"></script>
+  <script src="assets/sticker-editor.js?v=20261210a"></script>
   <script>
+    /* 이미지·스크립트 캐시 무효화 버전.
+       PNG 문구나 sticker-copy.js를 고칠 때마다 이 값을 새 날짜로 올리면
+       아이폰 Safari가 예전에 저장해 둔 파일 대신 새 파일을 받아옵니다.
+       (아래 <script src> 두 곳의 ?v= 값도 같이 올려주세요) */
+    const ASSET_V = '20261210a';
+
     const KR_LABELS = ['01 · 타이틀', '02 · 핵심 포인트', '03 · 핵심 포인트', '04 · 체크리스트', '05 · 사용 TIP', '06 · 한 줄 문구', '07 · 핵심 4가지'];
     const EN_LABELS = ['01 · Title', '02 · Key Benefit', '03 · Ingredients & Tech', '04 · 4-Point Checklist', '05 · How to Use', '06 · Tagline', '07 · 4 Key Benefits'];
     const SLUGS = ['01-title', '02-benefit', '03-tech', '04-checklist', '05-routine', '06-tagline', '07-key4'];
@@ -591,7 +597,7 @@
       const saveLabel = isEn() ? '📥 Save to Photos' : '📥 사진첩 저장';
       const editLabel = isEn() ? '✏️ Edit' : '✏️ 문구 수정';
       grid.innerHTML = list.map((s) => {
-        const src = s.shared ? 'assets/' + prod().dir + s.file : prefix + s.file;
+        const src = (s.shared ? 'assets/' + prod().dir + s.file : prefix + s.file) + '?v=' + ASSET_V;
         const dlName = (s.shared || !dlPrefix) ? s.dl : dlPrefix + s.dl;
         const canEdit = s.kind && copyFor(prod().key, s.kind, currentLang);
         const ek = canEdit ? `${prod().key}|${currentLang}|${s.kind}` : '';
