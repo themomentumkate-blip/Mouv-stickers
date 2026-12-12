@@ -156,6 +156,14 @@
   .photo-switch { display: none; justify-content: center; margin-bottom: 12px; }
   .photo-switch.on { display: flex; }
   .card.photo img { max-height: 260px; width: auto; max-width: 100%; }
+  /* 제품 사진 탭은 2열 라이브러리로 보여줍니다 */
+  .grid.photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+  .grid.photo-grid .group-head { grid-column: 1 / -1; }
+  .grid.photo-grid .card { padding: 12px 9px 11px; border-radius: 15px; }
+  .grid.photo-grid .label { font-size: 11px; margin-bottom: 8px; letter-spacing: 0.02em; }
+  .grid.photo-grid .card.photo img { max-height: 185px; }
+  .grid.photo-grid .actions { gap: 6px; }
+  .grid.photo-grid .copy-btn, .grid.photo-grid .dl-btn { font-size: 11px; padding: 7px 11px; }
 
   .how {
     display: block;
@@ -594,6 +602,9 @@
     let photoDie = false;    // 제품 사진 탭: false = 순수 누끼, true = 흰 테두리 다이컷
     let photoGroup = 'all';  // 제품 사진 탭: 'all' 또는 제품 key
 
+    /* 예전에 저장한 탭 번호는 제품 사진 탭이 맨 앞으로 오기 전 기준이라 key로 바꿔줍니다 */
+    const OLD_ORDER = ['pearls', 'mud', 'lumispa', 'wellspa', 'collagen', 'nubiome', 'msmart', 'meta', 'retinol', 'futureserum', 'linecorrector'];
+
     try {
       const savedP = localStorage.getItem('mouv_sticker_product');
       const savedK = localStorage.getItem('mouv_sticker_key');
@@ -602,7 +613,12 @@
       if (savedK) {
         const idx = PRODUCTS.findIndex((p) => p.key === savedK);
         if (idx >= 0) currentProduct = idx;
-      } else if (savedP !== null && PRODUCTS[+savedP]) currentProduct = +savedP;
+      } else if (savedP !== null) {
+        const k = OLD_ORDER[+savedP];
+        const idx = k ? PRODUCTS.findIndex((p) => p.key === k) : -1;
+        if (idx >= 0) currentProduct = idx;
+        else if (PRODUCTS[+savedP]) currentProduct = +savedP;
+      }
       if (savedL === 'en' || savedL === 'kr') currentLang = savedL;
       if (savedM === 'dark' || savedM === 'white') currentMode = savedM;
     } catch (e) {}
@@ -814,6 +830,7 @@
       document.getElementById('btn-die').classList.toggle('active', photoDie);
       document.getElementById('bg-switch').style.display = prod().photo ? 'none' : 'inline-flex';
       document.getElementById('photo-switch').classList.toggle('on', !!prod().photo);
+      document.getElementById('sticker-grid').classList.toggle('photo-grid', !!prod().photo);
       updateHeaderText();
       renderProductBar();
       renderGroupBar();
