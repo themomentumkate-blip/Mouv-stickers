@@ -362,14 +362,14 @@
   <main class="grid" id="sticker-grid"></main>
   <footer>MOUV. · keito</footer>
 
-  <script src="assets/sticker-copy.js?v=20261212a"></script>
-  <script src="assets/sticker-editor.js?v=20261212a"></script>
+  <script src="assets/sticker-copy.js?v=20261212c"></script>
+  <script src="assets/sticker-editor.js?v=20261212c"></script>
   <script>
     /* 이미지·스크립트 캐시 무효화 버전.
        PNG 문구나 sticker-copy.js를 고칠 때마다 이 값을 새 날짜로 올리면
        아이폰 Safari가 예전에 저장해 둔 파일 대신 새 파일을 받아옵니다.
        (아래 <script src> 두 곳의 ?v= 값도 같이 올려주세요) */
-    const ASSET_V = '20261212a';
+    const ASSET_V = '20261212c';
 
     const KR_LABELS = ['01 · 타이틀', '02 · 핵심 포인트', '03 · 핵심 포인트', '04 · 체크리스트', '05 · 사용 TIP', '06 · 한 줄 문구', '07 · 핵심 4가지'];
     const EN_LABELS = ['01 · Title', '02 · Key Benefit', '03 · Ingredients & Tech', '04 · 4-Point Checklist', '05 · How to Use', '06 · Tagline', '07 · 4 Key Benefits'];
@@ -508,7 +508,7 @@
       { label: '08 · 14-Day Clinical', file: 'futureserum-08-clinical.png', dl: 'futureserum-en-08.png', big: true }
     );
 
-    const PHOTO_GROUPS = [{ key: 'pearls', kr: '구슬이', en: 'Bronzing Pearls' }, { key: 'lumispa', kr: '루미스파 iO', en: 'LumiSpa iO' }, { key: 'wellspa', kr: '웰스파 iO', en: 'WellSpa iO' }, { key: 'collagen', kr: '콜라겐+', en: 'Collagen+' }, { key: 'nubiome', kr: '뉴바이옴', en: 'Nu Biome' }, { key: 'msmart', kr: 'M-Smart', en: 'M-Smart' }, { key: 'meta', kr: '메타', en: 'Meta' }, { key: 'retinol', kr: '레티놀', en: 'Retinol' }, { key: 'futureserum', kr: '퓨쳐세럼', en: 'Future Serum' }, { key: 'linecorrector', kr: '라인코렉터', en: 'Line Corrector' }, { key: 'mud', kr: '머드팩', en: 'Marine Mud' }];
+    const PHOTO_GROUPS = [{ key: 'lumispa', kr: '루미스파 iO', en: 'LumiSpa iO' }, { key: 'wellspa', kr: '웰스파 iO', en: 'WellSpa iO' }, { key: 'collagen', kr: '콜라겐+', en: 'Collagen+' }, { key: 'nubiome', kr: '뉴바이옴', en: 'Nu Biome' }, { key: 'msmart', kr: 'M-Smart', en: 'M-Smart' }, { key: 'meta', kr: '메타', en: 'Meta' }, { key: 'retinol', kr: '레티놀', en: 'Retinol' }, { key: 'futureserum', kr: '퓨쳐세럼', en: 'Future Serum' }, { key: 'linecorrector', kr: '라인코렉터', en: 'Line Corrector' }, { key: 'mud', kr: '머드팩', en: 'Marine Mud' }, { key: 'polishing', kr: '폴리싱 바', en: 'Polishing Bar' }, { key: 'pearls', kr: '구슬이', en: 'Bronzing Pearls' }];
 
     const PHOTOS = {
       key: 'photos', dir: 'photos/', kr: '🖼️ 제품 사진', en: '🖼️ Product Photos', same: true, photo: true,
@@ -518,8 +518,6 @@
       },
       stickers: {
         kr: [
-          { label: '구슬이 · 정면', file: 'pearls/pearls-01.png', dl: '제품사진-구슬이-정면.png', group: 'pearls', shared: true },
-          { label: '구슬이 · 오픈', file: 'pearls/pearls-02.png', dl: '제품사진-구슬이-오픈.png', group: 'pearls', shared: true },
           { label: '루미스파 · 로즈골드', file: 'lumispa/lumispa-01.png', dl: '제품사진-루미스파-로즈골드.png', group: 'lumispa', shared: true },
           { label: '루미스파 · 블루', file: 'lumispa/lumispa-02.png', dl: '제품사진-루미스파-블루.png', group: 'lumispa', shared: true },
           { label: '루미스파 · 스탠드 세트', file: 'lumispa/lumispa-03.png', dl: '제품사진-루미스파-스탠드세트.png', group: 'lumispa', shared: true },
@@ -530,26 +528,29 @@
           { label: '콜라겐 · 박스', file: 'collagen/collagen-01.png', dl: '제품사진-콜라겐-박스.png', group: 'collagen', shared: true },
           { label: '콜라겐 · 통', file: 'collagen/collagen-02.png', dl: '제품사진-콜라겐-통.png', group: 'collagen', shared: true },
           { label: '콜라겐 · 스틱', file: 'collagen/collagen-03.png', dl: '제품사진-콜라겐-스틱.png', group: 'collagen', shared: true },
-          { label: '뉴바이옴 · 수박', file: 'nubiome/nubiome-01.png', dl: '제품사진-뉴바이옴-수박.png', group: 'nubiome', shared: true },
+          { label: '콜라겐 · 음료', file: 'collagen/collagen-04.png', dl: '제품사진-콜라겐-음료.png', group: 'collagen', shared: true },
+          { label: '뉴바이옴 · 파인애플', file: 'nubiome/nubiome-01.png', dl: '제품사진-뉴바이옴-파인애플.png', group: 'nubiome', shared: true },
           { label: '뉴바이옴 · 레몬', file: 'nubiome/nubiome-02.png', dl: '제품사진-뉴바이옴-레몬.png', group: 'nubiome', shared: true },
+          { label: '뉴바이옴 · 음료', file: 'nubiome/nubiome-03.png', dl: '제품사진-뉴바이옴-음료.png', group: 'nubiome', shared: true },
           { label: 'M-Smart · 파우치', file: 'msmart/msmart-01.png', dl: '제품사진-M-Smart-파우치.png', group: 'msmart', shared: true },
           { label: '메타 · 보틀', file: 'meta/meta-01.png', dl: '제품사진-메타-보틀.png', group: 'meta', shared: true },
           { label: '메타 · 캡슐', file: 'meta/meta-02.png', dl: '제품사진-메타-캡슐.png', group: 'meta', shared: true },
-          { label: '레티놀 · 정면', file: 'retinol/retinol-01.png', dl: '제품사진-레티놀-정면.png', group: 'retinol', shared: true },
-          { label: '레티놀 · 크림', file: 'retinol/retinol-02.png', dl: '제품사진-레티놀-크림.png', group: 'retinol', shared: true },
           { label: '레티놀 · 각도', file: 'retinol/retinol-03.png', dl: '제품사진-레티놀-각도.png', group: 'retinol', shared: true },
+          { label: '레티놀 · 리필', file: 'retinol/retinol-04.png', dl: '제품사진-레티놀-리필.png', group: 'retinol', shared: true },
           { label: '퓨쳐세럼 · 정면', file: 'futureserum/futureserum-01.png', dl: '제품사진-퓨쳐세럼-정면.png', group: 'futureserum', shared: true },
-          { label: '퓨쳐세럼 · 각도', file: 'futureserum/futureserum-02.png', dl: '제품사진-퓨쳐세럼-각도.png', group: 'futureserum', shared: true },
           { label: '라인코렉터 · 정면', file: 'linecorrector/linecorrector-01.png', dl: '제품사진-라인코렉터-정면.png', group: 'linecorrector', shared: true },
           { label: '라인코렉터 · 로고컷', file: 'linecorrector/linecorrector-02.png', dl: '제품사진-라인코렉터-로고컷.png', group: 'linecorrector', shared: true },
           { label: '라인코렉터 · 텍스처', file: 'linecorrector/linecorrector-03.png', dl: '제품사진-라인코렉터-텍스처.png', group: 'linecorrector', shared: true },
           { label: '머드팩 · 정면', file: 'mud/mud-01.png', dl: '제품사진-머드팩-정면.png', group: 'mud', shared: true },
           { label: '머드팩 · 텍스처', file: 'mud/mud-02.png', dl: '제품사진-머드팩-텍스처.png', group: 'mud', shared: true },
-          { label: '머드팩 · 각도', file: 'mud/mud-03.png', dl: '제품사진-머드팩-각도.png', group: 'mud', shared: true }
+          { label: '머드팩 · 각도', file: 'mud/mud-03.png', dl: '제품사진-머드팩-각도.png', group: 'mud', shared: true },
+          { label: '폴리싱 바 · 바 + 박스', file: 'polishing/polishing-01.png', dl: '제품사진-폴리싱바-바박스.png', group: 'polishing', shared: true },
+          { label: '폴리싱 바 · 바', file: 'polishing/polishing-02.png', dl: '제품사진-폴리싱바-바.png', group: 'polishing', shared: true },
+          { label: '폴리싱 바 · 제형', file: 'polishing/polishing-03.png', dl: '제품사진-폴리싱바-제형.png', group: 'polishing', shared: true },
+          { label: '구슬이 · 정면', file: 'pearls/pearls-01.png', dl: '제품사진-구슬이-정면.png', group: 'pearls', shared: true },
+          { label: '구슬이 · 오픈', file: 'pearls/pearls-02.png', dl: '제품사진-구슬이-오픈.png', group: 'pearls', shared: true }
         ],
         en: [
-          { label: 'Pearls · Top', file: 'pearls/pearls-01.png', dl: '제품사진-Pearls-Top.png', group: 'pearls', shared: true },
-          { label: 'Pearls · Open', file: 'pearls/pearls-02.png', dl: '제품사진-Pearls-Open.png', group: 'pearls', shared: true },
           { label: 'LumiSpa · Rose Gold', file: 'lumispa/lumispa-01.png', dl: '제품사진-LumiSpa-RoseGold.png', group: 'lumispa', shared: true },
           { label: 'LumiSpa · Blue', file: 'lumispa/lumispa-02.png', dl: '제품사진-LumiSpa-Blue.png', group: 'lumispa', shared: true },
           { label: 'LumiSpa · Set', file: 'lumispa/lumispa-03.png', dl: '제품사진-LumiSpa-Set.png', group: 'lumispa', shared: true },
@@ -560,30 +561,35 @@
           { label: 'Collagen · Box', file: 'collagen/collagen-01.png', dl: '제품사진-Collagen-Box.png', group: 'collagen', shared: true },
           { label: 'Collagen · Tub', file: 'collagen/collagen-02.png', dl: '제품사진-Collagen-Tub.png', group: 'collagen', shared: true },
           { label: 'Collagen · Stick', file: 'collagen/collagen-03.png', dl: '제품사진-Collagen-Stick.png', group: 'collagen', shared: true },
-          { label: 'NuBiome · Watermelon', file: 'nubiome/nubiome-01.png', dl: '제품사진-NuBiome-Watermelon.png', group: 'nubiome', shared: true },
+          { label: 'Collagen · Drink', file: 'collagen/collagen-04.png', dl: '제품사진-Collagen-Drink.png', group: 'collagen', shared: true },
+          { label: 'NuBiome · Pineapple', file: 'nubiome/nubiome-01.png', dl: '제품사진-NuBiome-Pineapple.png', group: 'nubiome', shared: true },
           { label: 'NuBiome · Lemon', file: 'nubiome/nubiome-02.png', dl: '제품사진-NuBiome-Lemon.png', group: 'nubiome', shared: true },
+          { label: 'NuBiome · Drink', file: 'nubiome/nubiome-03.png', dl: '제품사진-NuBiome-Drink.png', group: 'nubiome', shared: true },
           { label: 'M-Smart · Pouch', file: 'msmart/msmart-01.png', dl: '제품사진-M-Smart-Pouch.png', group: 'msmart', shared: true },
           { label: 'Meta · Bottle', file: 'meta/meta-01.png', dl: '제품사진-Meta-Bottle.png', group: 'meta', shared: true },
           { label: 'Meta · Capsules', file: 'meta/meta-02.png', dl: '제품사진-Meta-Capsules.png', group: 'meta', shared: true },
-          { label: 'Retinol · Front', file: 'retinol/retinol-01.png', dl: '제품사진-Retinol-Front.png', group: 'retinol', shared: true },
-          { label: 'Retinol · Texture', file: 'retinol/retinol-02.png', dl: '제품사진-Retinol-Texture.png', group: 'retinol', shared: true },
           { label: 'Retinol · Angle', file: 'retinol/retinol-03.png', dl: '제품사진-Retinol-Angle.png', group: 'retinol', shared: true },
+          { label: 'Retinol · Refill', file: 'retinol/retinol-04.png', dl: '제품사진-Retinol-Refill.png', group: 'retinol', shared: true },
           { label: 'Future Serum · Front', file: 'futureserum/futureserum-01.png', dl: '제품사진-FutureSerum-Front.png', group: 'futureserum', shared: true },
-          { label: 'Future Serum · Angle', file: 'futureserum/futureserum-02.png', dl: '제품사진-FutureSerum-Angle.png', group: 'futureserum', shared: true },
           { label: 'Line Corrector · Front', file: 'linecorrector/linecorrector-01.png', dl: '제품사진-LineCorrector-Front.png', group: 'linecorrector', shared: true },
           { label: 'Line Corrector · Logo', file: 'linecorrector/linecorrector-02.png', dl: '제품사진-LineCorrector-Logo.png', group: 'linecorrector', shared: true },
           { label: 'Line Corrector · Texture', file: 'linecorrector/linecorrector-03.png', dl: '제품사진-LineCorrector-Texture.png', group: 'linecorrector', shared: true },
           { label: 'Marine Mud · Front', file: 'mud/mud-01.png', dl: '제품사진-MarineMud-Front.png', group: 'mud', shared: true },
           { label: 'Marine Mud · Texture', file: 'mud/mud-02.png', dl: '제품사진-MarineMud-Texture.png', group: 'mud', shared: true },
-          { label: 'Marine Mud · Angle', file: 'mud/mud-03.png', dl: '제품사진-MarineMud-Angle.png', group: 'mud', shared: true }
+          { label: 'Marine Mud · Angle', file: 'mud/mud-03.png', dl: '제품사진-MarineMud-Angle.png', group: 'mud', shared: true },
+          { label: 'Polishing Bar · Box + Bar', file: 'polishing/polishing-01.png', dl: '제품사진-PolishingBar-Box.png', group: 'polishing', shared: true },
+          { label: 'Polishing Bar · Bar', file: 'polishing/polishing-02.png', dl: '제품사진-PolishingBar-Bar.png', group: 'polishing', shared: true },
+          { label: 'Polishing Bar · Texture', file: 'polishing/polishing-03.png', dl: '제품사진-PolishingBar-Texture.png', group: 'polishing', shared: true },
+          { label: 'Pearls · Top', file: 'pearls/pearls-01.png', dl: '제품사진-Pearls-Top.png', group: 'pearls', shared: true },
+          { label: 'Pearls · Open', file: 'pearls/pearls-02.png', dl: '제품사진-Pearls-Open.png', group: 'pearls', shared: true }
         ]
       }
     };
 
+    const POLISHING = makeSix('polishing', 'polishing/', '폴리싱 바', 'Polishing Bar');
 
     const PRODUCTS = [
       PHOTOS,
-      PEARLS,
       MUD,
       LUMISPA,
       makeSix('wellspa', 'wellspa/', '웰스파', 'WellSpa'),
@@ -593,7 +599,9 @@
       makeSix('meta', 'meta/', '메타', 'Meta'),
       makeSix('retinol', 'retinol/', '레티놀', 'Retinol'),
       FUTURESERUM,
-      makeSix('linecorrector', 'linecorrector/', '라인코렉터', 'Line Corrector')
+      makeSix('linecorrector', 'linecorrector/', '라인코렉터', 'Line Corrector'),
+      POLISHING,
+      PEARLS
     ];
 
     let currentMode = 'white'; // 'white' = white text (for dark photos), 'dark' = dark text (for light photos)

@@ -1600,5 +1600,168 @@ window.STICKER_COPY = [
     ]
    }
   }
+ },
+ {
+  "key": "polishing",
+  "kr": {
+   "01": {
+    "l1": "결을 다듬는 바",
+    "l2": "polishing bar"
+   },
+   "02": {
+    "lines": [
+     "비누 없이",
+     "매끈하게 씻기"
+    ]
+   },
+   "03": {
+    "head": "핵심 포인트 3가지",
+    "items": [
+     [
+      "시스쿠파스 바크",
+      "서북미 원주민이 쓰던 나무껍질 가루로 부드럽게"
+     ],
+     [
+      "빙하 해양 머드",
+      "미네랄 가득한 머드가 정돈하고 촉촉하게"
+     ],
+     [
+      "비누 없는 세정 베이스",
+      "세안 후에도 당기지 않게"
+     ]
+    ]
+   },
+   "04": {
+    "items": [
+     "팔꿈치 · 무릎 · 발뒤꿈치",
+     "등처럼 거친 곳에",
+     "주 2~3회",
+     "샤워 중 둥글게"
+    ]
+   },
+   "05": {
+    "head": "사용 TIP",
+    "lines": [
+     "물기 있는 피부에 둥글게",
+     "바오밥 버터로 마무리"
+    ]
+   },
+   "06": {
+    "tag": "매끈함은 씻는 동안",
+    "sub": "MOUV. BODY CARE"
+   },
+   "07": {
+    "items": [
+     {
+      "t": "비누 없이 매끈하게",
+      "d": [
+       "비누 대신 순한 세정 베이스로",
+       "당김 없이 매끈하게"
+      ]
+     },
+     {
+      "t": "시스쿠파스 바크",
+      "d": [
+       "서북미 전통 나무껍질 가루가",
+       "각질을 부드럽게 정돈"
+      ]
+     },
+     {
+      "t": "빙하 해양 머드",
+      "d": [
+       "미네랄 30가지 이상",
+       "정돈하면서 촉촉하게"
+      ]
+     },
+     {
+      "t": "거친 곳 집중 케어",
+      "d": [
+       "팔꿈치 · 무릎 · 발뒤꿈치 · 등",
+       "주 2~3회, 샤워 중에"
+      ]
+     }
+    ]
+   }
+  },
+  "en": {
+   "01": {
+    "l1": "smooth, not stripped",
+    "l2": "polishing bar"
+   },
+   "02": {
+    "lines": [
+     "soap-free,",
+     "polished smooth"
+    ]
+   },
+   "03": {
+    "head": "three things, one bar",
+    "items": [
+     [
+      "sisku'pas bark",
+      "western hemlock bark powder, no pumice"
+     ],
+     [
+      "glacial marine mud",
+      "30+ minerals condition while it cleans"
+     ],
+     [
+      "soap-free base",
+      "mild surfactants, no tight after-feel"
+     ]
+    ]
+   },
+   "04": {
+    "items": [
+     "elbows, knees, heels",
+     "back and other rough spots",
+     "two to three times a week",
+     "in the shower"
+    ]
+   },
+   "05": {
+    "head": "how to use",
+    "lines": [
+     "circle over damp skin",
+     "seal with baobab butter"
+    ]
+   },
+   "06": {
+    "tag": "smooth happens in the shower",
+    "sub": "MOUV. body care"
+   },
+   "07": {
+    "items": [
+     {
+      "t": "smooth, without soap",
+      "d": [
+       "a mild soap-free base",
+       "cleans without the tight feel"
+      ]
+     },
+     {
+      "t": "sisku'pas bark",
+      "d": [
+       "western hemlock bark powder",
+       "polishes dead skin gently"
+      ]
+     },
+     {
+      "t": "glacial marine mud",
+      "d": [
+       "30+ minerals from a glacial estuary",
+       "conditions while it cleans"
+      ]
+     },
+     {
+      "t": "rough spots, handled",
+      "d": [
+       "elbows, knees, heels, back",
+       "two to three times a week"
+      ]
+     }
+    ]
+   }
+  }
  }
 ];
