@@ -130,6 +130,33 @@
     color: var(--btn-ink);
   }
 
+  .groups {
+    display: none;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 0 18px 12px;
+    margin-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 94%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 94%, transparent 100%);
+  }
+  .groups.on { display: flex; }
+  .groups::-webkit-scrollbar { display: none; }
+  .pill.chip { font-size: 12px; padding: 7px 12px; }
+  .group-head {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    color: var(--pink);
+    text-align: left;
+    padding: 10px 2px 0;
+  }
+  .group-head:first-child { padding-top: 0; }
+  .photo-switch { display: none; justify-content: center; margin-bottom: 12px; }
+  .photo-switch.on { display: flex; }
+  .card.photo img { max-height: 260px; width: auto; max-width: 100%; }
+
   .how {
     display: block;
     margin: 0 18px 18px;
@@ -300,7 +327,7 @@
         <button class="mode-btn active" id="btn-lang-kr" onclick="setLang('kr')">KR</button>
         <button class="mode-btn" id="btn-lang-en" onclick="setLang('en')">EN</button>
       </div>
-      <div class="mode-switch">
+      <div class="mode-switch" id="bg-switch">
         <button class="mode-btn active" id="btn-dark-bg" onclick="setMode('white')">🌙 어두운 배경용</button>
         <button class="mode-btn" id="btn-light-bg" onclick="setMode('dark')">☀️ 흰색 배경용</button>
       </div>
@@ -308,6 +335,14 @@
   </header>
 
   <nav class="products" id="product-bar"></nav>
+  <nav class="groups" id="group-bar"></nav>
+
+  <div class="switches photo-switch" id="photo-switch">
+    <div class="mode-switch">
+      <button class="mode-btn active" id="btn-plain" onclick="setPhotoDie(false)">누끼</button>
+      <button class="mode-btn" id="btn-die" onclick="setPhotoDie(true)">🤍 다이컷</button>
+    </div>
+  </div>
 
   <div class="how" id="how-box">
     <strong>📋 투명 복사</strong> → 인스타 스토리 <strong>Aa → 붙여넣기</strong><br>
@@ -319,14 +354,14 @@
   <main class="grid" id="sticker-grid"></main>
   <footer>MOUV. · keito</footer>
 
-  <script src="assets/sticker-copy.js?v=20261210g"></script>
-  <script src="assets/sticker-editor.js?v=20261210g"></script>
+  <script src="assets/sticker-copy.js?v=20261212a"></script>
+  <script src="assets/sticker-editor.js?v=20261212a"></script>
   <script>
     /* 이미지·스크립트 캐시 무효화 버전.
        PNG 문구나 sticker-copy.js를 고칠 때마다 이 값을 새 날짜로 올리면
        아이폰 Safari가 예전에 저장해 둔 파일 대신 새 파일을 받아옵니다.
        (아래 <script src> 두 곳의 ?v= 값도 같이 올려주세요) */
-    const ASSET_V = '20261210g';
+    const ASSET_V = '20261212a';
 
     const KR_LABELS = ['01 · 타이틀', '02 · 핵심 포인트', '03 · 핵심 포인트', '04 · 체크리스트', '05 · 사용 TIP', '06 · 한 줄 문구', '07 · 핵심 4가지'];
     const EN_LABELS = ['01 · Title', '02 · Key Benefit', '03 · Ingredients & Tech', '04 · 4-Point Checklist', '05 · How to Use', '06 · Tagline', '07 · 4 Key Benefits'];
@@ -465,7 +500,81 @@
       { label: '08 · 14-Day Clinical', file: 'futureserum-08-clinical.png', dl: 'futureserum-en-08.png', big: true }
     );
 
+    const PHOTO_GROUPS = [{ key: 'pearls', kr: '구슬이', en: 'Bronzing Pearls' }, { key: 'lumispa', kr: '루미스파 iO', en: 'LumiSpa iO' }, { key: 'wellspa', kr: '웰스파 iO', en: 'WellSpa iO' }, { key: 'collagen', kr: '콜라겐+', en: 'Collagen+' }, { key: 'nubiome', kr: '뉴바이옴', en: 'Nu Biome' }, { key: 'msmart', kr: 'M-Smart', en: 'M-Smart' }, { key: 'meta', kr: '메타', en: 'Meta' }, { key: 'retinol', kr: '레티놀', en: 'Retinol' }, { key: 'futureserum', kr: '퓨쳐세럼', en: 'Future Serum' }, { key: 'linecorrector', kr: '라인코렉터', en: 'Line Corrector' }, { key: 'mud', kr: '머드팩', en: 'Marine Mud' }];
+
+    const PHOTOS = {
+      key: 'photos', dir: 'photos/', kr: '🖼️ 제품 사진', en: '🖼️ Product Photos', same: true, photo: true,
+      note: {
+        kr: '제품 실물 사진을 그대로 누끼 뜬 투명 PNG · 테두리 없이 얹거나 🤍 다이컷으로 붙여보세요',
+        en: 'Real product photos as transparent PNGs · borderless, or switch to 🤍 die-cut'
+      },
+      stickers: {
+        kr: [
+          { label: '구슬이 · 정면', file: 'pearls/pearls-01.png', dl: '제품사진-구슬이-정면.png', group: 'pearls', shared: true },
+          { label: '구슬이 · 오픈', file: 'pearls/pearls-02.png', dl: '제품사진-구슬이-오픈.png', group: 'pearls', shared: true },
+          { label: '루미스파 · 로즈골드', file: 'lumispa/lumispa-01.png', dl: '제품사진-루미스파-로즈골드.png', group: 'lumispa', shared: true },
+          { label: '루미스파 · 블루', file: 'lumispa/lumispa-02.png', dl: '제품사진-루미스파-블루.png', group: 'lumispa', shared: true },
+          { label: '루미스파 · 스탠드 세트', file: 'lumispa/lumispa-03.png', dl: '제품사진-루미스파-스탠드세트.png', group: 'lumispa', shared: true },
+          { label: '루미스파 · 클렌저', file: 'lumispa/lumispa-04.png', dl: '제품사진-루미스파-클렌저.png', group: 'lumispa', shared: true },
+          { label: '웰스파 · 디바이스', file: 'wellspa/wellspa-01.png', dl: '제품사진-웰스파-디바이스.png', group: 'wellspa', shared: true },
+          { label: '웰스파 · 바디 젤', file: 'wellspa/wellspa-02.png', dl: '제품사진-웰스파-바디젤.png', group: 'wellspa', shared: true },
+          { label: '웰스파 · 바디 세럼', file: 'wellspa/wellspa-03.png', dl: '제품사진-웰스파-바디세럼.png', group: 'wellspa', shared: true },
+          { label: '콜라겐 · 박스', file: 'collagen/collagen-01.png', dl: '제품사진-콜라겐-박스.png', group: 'collagen', shared: true },
+          { label: '콜라겐 · 통', file: 'collagen/collagen-02.png', dl: '제품사진-콜라겐-통.png', group: 'collagen', shared: true },
+          { label: '콜라겐 · 스틱', file: 'collagen/collagen-03.png', dl: '제품사진-콜라겐-스틱.png', group: 'collagen', shared: true },
+          { label: '뉴바이옴 · 수박', file: 'nubiome/nubiome-01.png', dl: '제품사진-뉴바이옴-수박.png', group: 'nubiome', shared: true },
+          { label: '뉴바이옴 · 레몬', file: 'nubiome/nubiome-02.png', dl: '제품사진-뉴바이옴-레몬.png', group: 'nubiome', shared: true },
+          { label: 'M-Smart · 파우치', file: 'msmart/msmart-01.png', dl: '제품사진-M-Smart-파우치.png', group: 'msmart', shared: true },
+          { label: '메타 · 보틀', file: 'meta/meta-01.png', dl: '제품사진-메타-보틀.png', group: 'meta', shared: true },
+          { label: '메타 · 캡슐', file: 'meta/meta-02.png', dl: '제품사진-메타-캡슐.png', group: 'meta', shared: true },
+          { label: '레티놀 · 정면', file: 'retinol/retinol-01.png', dl: '제품사진-레티놀-정면.png', group: 'retinol', shared: true },
+          { label: '레티놀 · 크림', file: 'retinol/retinol-02.png', dl: '제품사진-레티놀-크림.png', group: 'retinol', shared: true },
+          { label: '레티놀 · 각도', file: 'retinol/retinol-03.png', dl: '제품사진-레티놀-각도.png', group: 'retinol', shared: true },
+          { label: '퓨쳐세럼 · 정면', file: 'futureserum/futureserum-01.png', dl: '제품사진-퓨쳐세럼-정면.png', group: 'futureserum', shared: true },
+          { label: '퓨쳐세럼 · 각도', file: 'futureserum/futureserum-02.png', dl: '제품사진-퓨쳐세럼-각도.png', group: 'futureserum', shared: true },
+          { label: '라인코렉터 · 정면', file: 'linecorrector/linecorrector-01.png', dl: '제품사진-라인코렉터-정면.png', group: 'linecorrector', shared: true },
+          { label: '라인코렉터 · 로고컷', file: 'linecorrector/linecorrector-02.png', dl: '제품사진-라인코렉터-로고컷.png', group: 'linecorrector', shared: true },
+          { label: '라인코렉터 · 텍스처', file: 'linecorrector/linecorrector-03.png', dl: '제품사진-라인코렉터-텍스처.png', group: 'linecorrector', shared: true },
+          { label: '머드팩 · 정면', file: 'mud/mud-01.png', dl: '제품사진-머드팩-정면.png', group: 'mud', shared: true },
+          { label: '머드팩 · 텍스처', file: 'mud/mud-02.png', dl: '제품사진-머드팩-텍스처.png', group: 'mud', shared: true },
+          { label: '머드팩 · 각도', file: 'mud/mud-03.png', dl: '제품사진-머드팩-각도.png', group: 'mud', shared: true }
+        ],
+        en: [
+          { label: 'Pearls · Top', file: 'pearls/pearls-01.png', dl: '제품사진-Pearls-Top.png', group: 'pearls', shared: true },
+          { label: 'Pearls · Open', file: 'pearls/pearls-02.png', dl: '제품사진-Pearls-Open.png', group: 'pearls', shared: true },
+          { label: 'LumiSpa · Rose Gold', file: 'lumispa/lumispa-01.png', dl: '제품사진-LumiSpa-RoseGold.png', group: 'lumispa', shared: true },
+          { label: 'LumiSpa · Blue', file: 'lumispa/lumispa-02.png', dl: '제품사진-LumiSpa-Blue.png', group: 'lumispa', shared: true },
+          { label: 'LumiSpa · Set', file: 'lumispa/lumispa-03.png', dl: '제품사진-LumiSpa-Set.png', group: 'lumispa', shared: true },
+          { label: 'LumiSpa · Cleanser', file: 'lumispa/lumispa-04.png', dl: '제품사진-LumiSpa-Cleanser.png', group: 'lumispa', shared: true },
+          { label: 'WellSpa · Device', file: 'wellspa/wellspa-01.png', dl: '제품사진-WellSpa-Device.png', group: 'wellspa', shared: true },
+          { label: 'WellSpa · Body Gel', file: 'wellspa/wellspa-02.png', dl: '제품사진-WellSpa-BodyGel.png', group: 'wellspa', shared: true },
+          { label: 'WellSpa · Body Serum', file: 'wellspa/wellspa-03.png', dl: '제품사진-WellSpa-BodySerum.png', group: 'wellspa', shared: true },
+          { label: 'Collagen · Box', file: 'collagen/collagen-01.png', dl: '제품사진-Collagen-Box.png', group: 'collagen', shared: true },
+          { label: 'Collagen · Tub', file: 'collagen/collagen-02.png', dl: '제품사진-Collagen-Tub.png', group: 'collagen', shared: true },
+          { label: 'Collagen · Stick', file: 'collagen/collagen-03.png', dl: '제품사진-Collagen-Stick.png', group: 'collagen', shared: true },
+          { label: 'NuBiome · Watermelon', file: 'nubiome/nubiome-01.png', dl: '제품사진-NuBiome-Watermelon.png', group: 'nubiome', shared: true },
+          { label: 'NuBiome · Lemon', file: 'nubiome/nubiome-02.png', dl: '제품사진-NuBiome-Lemon.png', group: 'nubiome', shared: true },
+          { label: 'M-Smart · Pouch', file: 'msmart/msmart-01.png', dl: '제품사진-M-Smart-Pouch.png', group: 'msmart', shared: true },
+          { label: 'Meta · Bottle', file: 'meta/meta-01.png', dl: '제품사진-Meta-Bottle.png', group: 'meta', shared: true },
+          { label: 'Meta · Capsules', file: 'meta/meta-02.png', dl: '제품사진-Meta-Capsules.png', group: 'meta', shared: true },
+          { label: 'Retinol · Front', file: 'retinol/retinol-01.png', dl: '제품사진-Retinol-Front.png', group: 'retinol', shared: true },
+          { label: 'Retinol · Texture', file: 'retinol/retinol-02.png', dl: '제품사진-Retinol-Texture.png', group: 'retinol', shared: true },
+          { label: 'Retinol · Angle', file: 'retinol/retinol-03.png', dl: '제품사진-Retinol-Angle.png', group: 'retinol', shared: true },
+          { label: 'Future Serum · Front', file: 'futureserum/futureserum-01.png', dl: '제품사진-FutureSerum-Front.png', group: 'futureserum', shared: true },
+          { label: 'Future Serum · Angle', file: 'futureserum/futureserum-02.png', dl: '제품사진-FutureSerum-Angle.png', group: 'futureserum', shared: true },
+          { label: 'Line Corrector · Front', file: 'linecorrector/linecorrector-01.png', dl: '제품사진-LineCorrector-Front.png', group: 'linecorrector', shared: true },
+          { label: 'Line Corrector · Logo', file: 'linecorrector/linecorrector-02.png', dl: '제품사진-LineCorrector-Logo.png', group: 'linecorrector', shared: true },
+          { label: 'Line Corrector · Texture', file: 'linecorrector/linecorrector-03.png', dl: '제품사진-LineCorrector-Texture.png', group: 'linecorrector', shared: true },
+          { label: 'Marine Mud · Front', file: 'mud/mud-01.png', dl: '제품사진-MarineMud-Front.png', group: 'mud', shared: true },
+          { label: 'Marine Mud · Texture', file: 'mud/mud-02.png', dl: '제품사진-MarineMud-Texture.png', group: 'mud', shared: true },
+          { label: 'Marine Mud · Angle', file: 'mud/mud-03.png', dl: '제품사진-MarineMud-Angle.png', group: 'mud', shared: true }
+        ]
+      }
+    };
+
+
     const PRODUCTS = [
+      PHOTOS,
       PEARLS,
       MUD,
       LUMISPA,
@@ -482,12 +591,18 @@
     let currentMode = 'white'; // 'white' = white text (for dark photos), 'dark' = dark text (for light photos)
     let currentLang = 'kr';
     let currentProduct = 0;
+    let photoDie = false;    // 제품 사진 탭: false = 순수 누끼, true = 흰 테두리 다이컷
+    let photoGroup = 'all';  // 제품 사진 탭: 'all' 또는 제품 key
 
     try {
       const savedP = localStorage.getItem('mouv_sticker_product');
+      const savedK = localStorage.getItem('mouv_sticker_key');
       const savedL = localStorage.getItem('mouv_sticker_lang');
       const savedM = localStorage.getItem('mouv_sticker_mode');
-      if (savedP !== null && PRODUCTS[+savedP]) currentProduct = +savedP;
+      if (savedK) {
+        const idx = PRODUCTS.findIndex((p) => p.key === savedK);
+        if (idx >= 0) currentProduct = idx;
+      } else if (savedP !== null && PRODUCTS[+savedP]) currentProduct = +savedP;
       if (savedL === 'en' || savedL === 'kr') currentLang = savedL;
       if (savedM === 'dark' || savedM === 'white') currentMode = savedM;
     } catch (e) {}
@@ -518,14 +633,27 @@
     function updateHeaderText() {
       const p = prod();
       document.getElementById('page-title').textContent = isEn() ? 'Product Stickers' : '제품 스티커';
-      document.getElementById('page-count').textContent = isEn()
-        ? `${p.en} · ${p.stickers.en.length} stickers · ${PRODUCTS.length} products`
-        : `${p.kr} · ${p.stickers.kr.length}종 · ${PRODUCTS.length}개 제품`;
+      if (p.photo) {
+        const n = p.stickers[currentLang].length;
+        document.getElementById('page-count').textContent = isEn()
+          ? `Real product photos · ${n} cutouts · ${PHOTO_GROUPS.length} products`
+          : `제품 실물 사진 · ${n}장 누끼 · ${PHOTO_GROUPS.length}개 제품`;
+      } else {
+        document.getElementById('page-count').textContent = isEn()
+          ? `${p.en} · ${p.stickers.en.length} stickers · ${PRODUCTS.length - 1} products`
+          : `${p.kr} · ${p.stickers.kr.length}종 · ${PRODUCTS.length - 1}개 제품`;
+      }
       document.getElementById('btn-dark-bg').textContent = isEn() ? '🌙 For Dark BG' : '🌙 어두운 배경용';
       document.getElementById('btn-light-bg').textContent = isEn() ? '☀️ For Light BG' : '☀️ 흰색 배경용';
-      document.getElementById('how-box').innerHTML = isEn()
-        ? '<strong>📋 Copy Transparent</strong> → IG Story <strong>Aa → Paste</strong><br>Or <strong>📥 Save to Photos</strong> → tap <strong>Save Image</strong> ✨<br><strong>✏️ Edit</strong> → retype the copy, then copy or save it'
-        : "<strong>📋 투명 복사</strong> → 인스타 스토리 <strong>Aa → 붙여넣기</strong><br>또는 <strong>📥 사진첩 저장</strong> → <strong>'이미지 저장'</strong> 누르면 앨범에 저장돼요<br><strong>✏️ 문구 수정</strong> → 내 문장으로 바꿔서 그대로 복사·저장";
+      document.getElementById('btn-plain').textContent = isEn() ? 'Borderless' : '누끼';
+      document.getElementById('btn-die').textContent = isEn() ? '🤍 Die-cut' : '🤍 다이컷';
+      document.getElementById('how-box').innerHTML = p.photo
+        ? (isEn()
+          ? '<strong>📋 Copy Transparent</strong> → IG Story <strong>Aa → Paste</strong><br>Or <strong>📥 Save to Photos</strong> → tap <strong>Save Image</strong> ✨<br><strong>🤍 Die-cut</strong> adds a thin white sticker edge to the same photo'
+          : "<strong>📋 투명 복사</strong> → 인스타 스토리 <strong>Aa → 붙여넣기</strong><br>또는 <strong>📥 사진첩 저장</strong> → <strong>'이미지 저장'</strong> 누르면 앨범에 저장돼요<br><strong>🤍 다이컷</strong>을 누르면 같은 사진에 얇은 흰 테두리가 생겨요")
+        : (isEn()
+          ? '<strong>📋 Copy Transparent</strong> → IG Story <strong>Aa → Paste</strong><br>Or <strong>📥 Save to Photos</strong> → tap <strong>Save Image</strong> ✨<br><strong>✏️ Edit</strong> → retype the copy, then copy or save it'
+          : "<strong>📋 투명 복사</strong> → 인스타 스토리 <strong>Aa → 붙여넣기</strong><br>또는 <strong>📥 사진첩 저장</strong> → <strong>'이미지 저장'</strong> 누르면 앨범에 저장돼요<br><strong>✏️ 문구 수정</strong> → 내 문장으로 바꿔서 그대로 복사·저장");
       const noteEl = document.getElementById('origin-note');
       if (p.note) {
         noteEl.textContent = isEn() ? p.note.en : p.note.kr;
@@ -596,12 +724,44 @@
 
     function renderGrid() {
       const grid = document.getElementById('sticker-grid');
-      const list = prod().stickers[currentLang];
-      const prefix = assetPrefix();
-      const dlPrefix = currentMode === 'dark' ? (isEn() ? 'dark-' : '다크글씨-') : '';
       const copyLabel = isEn() ? '📋 Copy Transparent' : '📋 투명 복사';
       const saveLabel = isEn() ? '📥 Save to Photos' : '📥 사진첩 저장';
       const editLabel = isEn() ? '✏️ Edit' : '✏️ 문구 수정';
+
+      /* ── 🖼️ 제품 사진 탭 ──────────────────────────────────────
+         제품 실물 사진을 누끼 뜬 투명 PNG. 테두리 없는 순수 누끼가 기본이고
+         🤍 다이컷을 누르면 같은 사진의 흰 테두리 버전으로 바뀝니다. */
+      if (prod().photo) {
+        const all = prod().stickers[currentLang];
+        const list = photoGroup === 'all' ? all : all.filter((s) => s.group === photoGroup);
+        let html = '';
+        let lastGroup = '';
+        list.forEach((s) => {
+          if (photoGroup === 'all' && s.group !== lastGroup) {
+            const g = PHOTO_GROUPS.filter((x) => x.key === s.group)[0];
+            html += `<div class="group-head">${g ? (isEn() ? g.en : g.kr) : ''}</div>`;
+            lastGroup = s.group;
+          }
+          const file = photoDie ? s.file.replace(/\.png$/, '-die.png') : s.file;
+          const src = 'assets/' + prod().dir + file + '?v=' + ASSET_V;
+          const dlName = photoDie ? s.dl.replace(/\.png$/, '-다이컷.png') : s.dl;
+          html += `
+        <div class="card photo">
+          <div class="label">${s.label}</div>
+          <img src="${src}" alt="${s.label}" loading="lazy">
+          <div class="actions">
+            <button class="copy-btn" onclick="copyPng(this, '${src}', '')">${copyLabel}</button>
+            <button class="dl-btn" onclick="saveToPhotos('${src}', '${dlName}', '')">${saveLabel}</button>
+          </div>
+        </div>`;
+        });
+        grid.innerHTML = html;
+        return;
+      }
+
+      const list = prod().stickers[currentLang];
+      const prefix = assetPrefix();
+      const dlPrefix = currentMode === 'dark' ? (isEn() ? 'dark-' : '다크글씨-') : '';
       grid.innerHTML = list.map((s) => {
         const src = (s.shared ? 'assets/' + prod().dir + s.file : prefix + s.file) + '?v=' + ASSET_V;
         const dlName = (s.shared || !dlPrefix) ? s.dl : dlPrefix + s.dl;
@@ -622,25 +782,47 @@
       renderEditedCards();
     }
 
+    function renderGroupBar() {
+      const bar = document.getElementById('group-bar');
+      if (!prod().photo) { bar.innerHTML = ''; bar.classList.remove('on'); return; }
+      bar.classList.add('on');
+      const allLabel = isEn() ? 'All' : '전체';
+      const chips = [`<button class="pill chip${photoGroup === 'all' ? ' active' : ''}" onclick="setPhotoGroup('all')">${allLabel}</button>`]
+        .concat(PHOTO_GROUPS.map((g) =>
+          `<button class="pill chip${photoGroup === g.key ? ' active' : ''}" onclick="setPhotoGroup('${g.key}')">${isEn() ? g.en : g.kr}</button>`));
+      bar.innerHTML = chips.join('');
+      const active = bar.querySelector('.pill.active');
+      if (active) active.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
+
     function persist() {
       try {
         localStorage.setItem('mouv_sticker_product', String(currentProduct));
+        localStorage.setItem('mouv_sticker_key', PRODUCTS[currentProduct].key);
         localStorage.setItem('mouv_sticker_lang', currentLang);
         localStorage.setItem('mouv_sticker_mode', currentMode);
       } catch (e) {}
     }
 
     function renderAll() {
-      document.body.classList.toggle('light-mode', currentMode === 'dark');
+      document.body.classList.toggle('light-mode', currentMode === 'dark' && !prod().photo);
       document.getElementById('btn-lang-kr').classList.toggle('active', currentLang === 'kr');
       document.getElementById('btn-lang-en').classList.toggle('active', currentLang === 'en');
       document.getElementById('btn-dark-bg').classList.toggle('active', currentMode === 'white');
       document.getElementById('btn-light-bg').classList.toggle('active', currentMode === 'dark');
+      document.getElementById('btn-plain').classList.toggle('active', !photoDie);
+      document.getElementById('btn-die').classList.toggle('active', photoDie);
+      document.getElementById('bg-switch').style.display = prod().photo ? 'none' : 'inline-flex';
+      document.getElementById('photo-switch').classList.toggle('on', !!prod().photo);
       updateHeaderText();
       renderProductBar();
+      renderGroupBar();
       renderGrid();
       persist();
     }
+
+    function setPhotoDie(v) { photoDie = !!v; renderAll(); }
+    function setPhotoGroup(g) { photoGroup = g; renderAll(); }
 
     function selectProduct(i) {
       currentProduct = i;
