@@ -340,13 +340,13 @@
   <footer>MOUV. · keito</footer>
 
   <script src="assets/sticker-copy.js?v=20261215c"></script>
-  <script src="assets/sticker-editor.js?v=20261215c"></script>
+  <script src="assets/sticker-editor.js?v=20261215d"></script>
   <script>
     /* 이미지·스크립트 캐시 무효화 버전.
        PNG 문구나 sticker-copy.js를 고칠 때마다 이 값을 새 날짜로 올리면
        아이폰 Safari가 예전에 저장해 둔 파일 대신 새 파일을 받아옵니다.
        (아래 <script src> 두 곳의 ?v= 값도 같이 올려주세요) */
-    const ASSET_V = '20261215c';
+    const ASSET_V = '20261215d';
 
     const KR_LABELS = ['01 · 타이틀', '02 · 핵심 포인트', '03 · 핵심 포인트', '04 · 체크리스트', '05 · 사용 TIP', '06 · 한 줄 문구', '07 · 핵심 4가지'];
     const EN_LABELS = ['01 · Title', '02 · Key Benefit', '03 · Ingredients & Tech', '04 · 4-Point Checklist', '05 · How to Use', '06 · Tagline', '07 · 4 Key Benefits'];
@@ -617,17 +617,15 @@
 
     const WELLSPA = (() => {
       const p = makeSix('wellspa', 'wellspa/', '웰스파', 'WellSpa');
-      /* 08~13 · 웰스파 단독 문구 스티커 (한국어만) */
+      /* 08 · 단독 문구 + 임상 수치 3종 (한국어만)
+         09~13(W자 메탈노드·붓기빼기·바디라인 정리·뭉친데 풀기·바디순환)은
+         2026-12-15 Kate 요청으로 제거했습니다. 화면 번호는 09·10·11로
+         이어지지만 PNG 파일명은 그대로 wellspa-14~16을 씁니다. */
       p.stickers.kr = p.stickers.kr.concat([
         { label: '08 · 1.2초 맞춤 전류', file: 'wellspa-08-current.png', dl: '웰스파-08-전류.png' },
-        { label: '09 · W자 메탈노드', file: 'wellspa-09-metal-node.png', dl: '웰스파-09-메탈노드.png' },
-        { label: '10 · 붓기빼기', file: 'wellspa-10-de-puff.png', dl: '웰스파-10-붓기빼기.png' },
-        { label: '11 · 바디라인 정리', file: 'wellspa-11-body-line.png', dl: '웰스파-11-바디라인정리.png' },
-        { label: '12 · 뭉친데 풀기', file: 'wellspa-12-relief.png', dl: '웰스파-12-뭉친데풀기.png' },
-        { label: '13 · 바디순환', file: 'wellspa-13-circulation.png', dl: '웰스파-13-바디순환.png' },
-        { label: '14 · 순환·붓기 수치', file: 'wellspa-14-restore.png', dl: '웰스파-14-순환붓기수치.png' },
-        { label: '15 · 라인·결 수치', file: 'wellspa-15-revitalize.png', dl: '웰스파-15-라인결수치.png' },
-        { label: '16 · 탄력 수치', file: 'wellspa-16-elasticity.png', dl: '웰스파-16-탄력수치.png' }
+        { label: '09 · 순환·붓기 수치', file: 'wellspa-14-restore.png', dl: '웰스파-09-순환붓기수치.png' },
+        { label: '10 · 라인·결 수치', file: 'wellspa-15-revitalize.png', dl: '웰스파-10-라인결수치.png' },
+        { label: '11 · 탄력 수치', file: 'wellspa-16-elasticity.png', dl: '웰스파-11-탄력수치.png' }
       ]);
       return p;
     })();
