@@ -339,14 +339,14 @@
   <main class="grid" id="sticker-grid"></main>
   <footer>MOUV. · keito</footer>
 
-  <script src="assets/sticker-copy.js?v=20261215d"></script>
-  <script src="assets/sticker-editor.js?v=20261215d"></script>
+  <script src="assets/sticker-copy.js?v=20261217a"></script>
+  <script src="assets/sticker-editor.js?v=20261217a"></script>
   <script>
     /* 이미지·스크립트 캐시 무효화 버전.
        PNG 문구나 sticker-copy.js를 고칠 때마다 이 값을 새 날짜로 올리면
        아이폰 Safari가 예전에 저장해 둔 파일 대신 새 파일을 받아옵니다.
        (아래 <script src> 두 곳의 ?v= 값도 같이 올려주세요) */
-    const ASSET_V = '20261215d';
+    const ASSET_V = '20261217a';
 
     const KR_LABELS = ['01 · 타이틀', '02 · 핵심 포인트', '03 · 핵심 포인트', '04 · 체크리스트', '05 · 사용 TIP', '06 · 한 줄 문구', '07 · 핵심 4가지'];
     const EN_LABELS = ['01 · Title', '02 · Key Benefit', '03 · Ingredients & Tech', '04 · 4-Point Checklist', '05 · How to Use', '06 · Tagline', '07 · 4 Key Benefits'];
@@ -453,13 +453,32 @@
       }
     };
 
-    const COLLAGEN = makeSix('collagen', 'collagen/', '콜라겐', 'Collagen+');
-    COLLAGEN.stickers.kr.push(
-      { label: '08 · 주요 성분', file: 'collagen-08-ingredients.png', dl: 'collagen-kr-08.png' }
-    );
-    COLLAGEN.stickers.en.push(
-      { label: '08 · Key Ingredients', file: 'collagen-08-ingredients-en.png', dl: 'collagen-en-08.png' }
-    );
+    /* 04 · 체크리스트(하루 한 포 / 물 200ml에 / 식후에 천천히 / 4개월은 꾸준히)는
+       2026-12-17 Kate 요청으로 제거했습니다. 화면 번호는 04~07로 이어지지만
+       PNG 파일명은 원래 번호(05~08)를, 편집 kind는 05~07을 그대로 씁니다. */
+    const COLLAGEN = {
+      key: 'collagen', dir: 'collagen/', kr: '콜라겐', en: 'Collagen+',
+      stickers: {
+        kr: [
+          { label: '01 · 타이틀', file: 'collagen-01-title.png', dl: 'collagen-kr-01.png', kind: '01' },
+          { label: '02 · 핵심 포인트', file: 'collagen-02-benefit.png', dl: 'collagen-kr-02.png', kind: '02' },
+          { label: '03 · 핵심 포인트', file: 'collagen-03-tech.png', dl: 'collagen-kr-03.png', kind: '03' },
+          { label: '04 · 사용 TIP', file: 'collagen-05-routine.png', dl: 'collagen-kr-04.png', kind: '05' },
+          { label: '05 · 한 줄 문구', file: 'collagen-06-tagline.png', dl: 'collagen-kr-05.png', kind: '06' },
+          { label: '06 · 핵심 4가지', file: 'collagen-07-key4.png', dl: 'collagen-kr-06.png', kind: '07', big: true },
+          { label: '07 · 주요 성분', file: 'collagen-08-ingredients.png', dl: 'collagen-kr-07.png' }
+        ],
+        en: [
+          { label: '01 · Title', file: 'collagen-01-title.png', dl: 'collagen-en-01.png', kind: '01' },
+          { label: '02 · Key Benefit', file: 'collagen-02-benefit.png', dl: 'collagen-en-02.png', kind: '02' },
+          { label: '03 · Ingredients & Tech', file: 'collagen-03-tech.png', dl: 'collagen-en-03.png', kind: '03' },
+          { label: '04 · How to Use', file: 'collagen-05-routine.png', dl: 'collagen-en-04.png', kind: '05' },
+          { label: '05 · Tagline', file: 'collagen-06-tagline.png', dl: 'collagen-en-05.png', kind: '06' },
+          { label: '06 · 4 Key Benefits', file: 'collagen-07-key4.png', dl: 'collagen-en-06.png', kind: '07', big: true },
+          { label: '07 · Key Ingredients', file: 'collagen-08-ingredients-en.png', dl: 'collagen-en-07.png' }
+        ]
+      }
+    };
 
     const LUMISPA = makeSix('lumispa', 'lumispa/', '루미스파', 'LumiSpa');
     LUMISPA.stickers.kr.push(

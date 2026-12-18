@@ -537,14 +537,6 @@ window.STICKER_COPY = [
      ]
     ]
    },
-   "04": {
-    "items": [
-     "하루 한 포",
-     "물 200ml에",
-     "식후에 천천히",
-     "4개월은 꾸준히"
-    ]
-   },
    "05": {
     "head": "사용 TIP",
     "lines": [
@@ -615,14 +607,6 @@ window.STICKER_COPY = [
       "wheat ceramides",
       "hold the moisture barrier"
      ]
-    ]
-   },
-   "04": {
-    "items": [
-     "one stick a day",
-     "7 oz of water",
-     "after a meal",
-     "four months in"
     ]
    },
    "05": {
